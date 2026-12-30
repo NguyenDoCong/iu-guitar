@@ -10,6 +10,9 @@ CSS = """<style id="mobile-fix">
   input[type=text],input[type=number],textarea,select{font-size:16px!important}
   .staff{padding:4px;margin:6px 0}.staff.cardn>svg{max-height:150px}
   .kbd{display:none}
+  .top .row.small{flex-wrap:nowrap;padding-bottom:6px!important}
+  .top .row.small>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .row.small>button{flex:none;min-height:36px}
   /* đang trả lời: ẩn phần phụ để câu hỏi và ô nhập nằm trong một màn hình */
   .card:has(#dBar,#sBar,#hBar,#nBar)>p,
   .card:has(#dBar,#sBar,#hBar,#nBar) .seg,
@@ -17,16 +20,91 @@ CSS = """<style id="mobile-fix">
 }
 </style>
 """
+KP = """<style id="kp-css">
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
+.kp.num{grid-template-columns:repeat(9,1fr)}
+@media(max-width:600px){
+  .card:has(.kp) .staff.cardn>svg{max-height:110px}
+  .card:has(.kp) p.small{display:none}
+  .card:has(.kp) h2{display:none}
+  .card:has(.kp) p{margin:.2rem 0}
+}
+.kp button{min-height:44px;padding:0;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:1.05rem;touch-action:manipulation}
+.kp button:active{background:var(--accbg)}
+input.kp-on{outline:2px solid var(--acc)}
+</style>
+<script id="kp-js">
+/* Trên màn hình cảm ứng: bấm nút thay cho bàn phím của máy */
+(function(){
+  if(!window.matchMedia('(pointer:coarse)').matches)return;
+  const view=document.getElementById('view');
+  const isNote=i=>/nốt/i.test(i.placeholder);
+  function build(){
+    const all=[...view.querySelectorAll('input[id^=dIn],input[id^=sIn],input[id^=hIn],input#tIn')];
+    if(!all.length||all[0].dataset.kp)return;
+    all.forEach(i=>{i.dataset.kp=1;i.readOnly=true;i.inputMode='none'});
+    const note=all.find(isNote),nums=all.filter(i=>i!==note);
+    let num=nums[0],last=note||num;
+    const mark=()=>nums.length>1&&nums.forEach(i=>i.classList.toggle('kp-on',i===num));
+    nums.forEach(i=>i.addEventListener('focus',()=>{num=i;mark()}));
+    mark();
+    const row=all[0].closest('.row');let anchor=row;
+    function pad(keys,cls,press){
+      const d=document.createElement('div');d.className='kp '+cls;
+      keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>press(k);d.appendChild(b)});
+      anchor.after(d);anchor=d;
+    }
+    const words=i=>i.value.split(' ').filter(Boolean);
+    const del=()=>{const w=words(last);w.pop();last.value=w.join(' ')};
+    if(note)pad(['Đô','Rê','Mi','Fa','Sol','La','Si','⌫','♯','♭'],'',k=>{
+      if(k==='⌫')return del();
+      const w=words(note);
+      if(k==='♯'||k==='♭'){if(w.length)w[w.length-1]=w[w.length-1].replace(/[♯♭]/,'')+k}
+      else if(note.placeholder==='Tên nốt')w.splice(0,w.length,k);
+      else w.push(k);
+      note.value=w.join(' ');last=note;
+    });
+    if(num){
+      const p=num.placeholder;
+      const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i));
+      const keys=p==='Dây'?range(1,6):p==='Ngăn'?['5','7']:/Ví dụ/.test(p)?range(1,4):range(0,15);
+      if(nums.length>1){ /* Ngăn 5 và 7: một hàng cho dây, một hàng cho ngăn */
+        nums.forEach(i=>pad((i.placeholder==='Dây'?range(1,6):['5','7']).map(k=>i.placeholder+' '+k),'',k=>{i.value=k.split(' ')[1];last=i}));
+        nums.forEach(i=>i.classList.remove('kp-on'));
+      }else pad(keys.concat('⌫'),'num',k=>{
+        if(k==='⌫'){last=num;return del()}
+        const w=words(num);
+        if(p==='Dây, phím'){if(w.length>=2)w.length=0;w.push(k)}
+        else if(/Ví dụ/.test(p))w.push(k);
+        else w.splice(0,w.length,k);
+        num.value=w.join(' ');last=num;
+      });
+    }
+    const card=row.closest('.card');if(card)card.scrollIntoView();
+  }
+  new MutationObserver(build).observe(view,{childList:true,subtree:true});
+  build();
+})();
+</script>
+"""
 s = io.open('index.html', encoding='utf-8', newline='').read()
-if 'id="mobile-fix"' in s:
-    sys.exit('index.html đã được sửa rồi.')
+import re
+# gỡ bản sửa cũ (nếu đã chạy trước đó) để chạy lại được nhiều lần
+for pat in (r'<style id="mobile-fix">.*?</style>\r?\n?', r'<style id="kp-css">.*?</style>\r?\n?', r'<script id="kp-js">.*?</script>\r?\n?'):
+    s = re.sub(pat, '', s, flags=re.S)
+def before(tag, block):
+    global s
+    i = s.rindex(tag)
+    s = s[:i] + block + s[i:]
+before('</head>', CSS)
+before('</body>', KP)
 edits = [
-    ('</head>', CSS + '</head>'),
-    # cần đàn: dây cách xa hơn để dễ bấm, thu vừa để thấy được ngăn 0-7
     ('const NUT=80,SC=1280,GAP=30,', 'const NUT=80,SC=1280,GAP=window.innerWidth<600?46:30,'),
     ('min-width:${Math.round(W*.84)}px', 'min-width:${Math.round(W*(window.innerWidth<600?.64:.84))}px'),
 ]
 for old, new in edits:
+    if new in s:
+        continue
     if old not in s:
         sys.exit('Không tìm thấy đoạn cần sửa: ' + old)
     s = s.replace(old, new, 1)
