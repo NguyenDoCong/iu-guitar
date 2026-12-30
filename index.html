@@ -81,6 +81,25 @@ svg text{font-family:system-ui,sans-serif}
 
 .nbc{cursor:pointer}.nbc:hover{fill:var(--acc,#1a6b5a);fill-opacity:.2}
 </style>
+<style id="mobile-fix">
+@media(max-width:600px){
+  .top{position:static}.sub{display:none}h1{font-size:1.05rem}
+  .wrap{padding:0 8px}.card{padding:10px;margin:8px 0}
+  .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .stat div{padding:4px 6px;font-size:.72rem;line-height:1.3}.stat b{font-size:1rem}
+  button.btn,button.chip,#nav button,input[type=text],input[type=number]{min-height:44px}
+  input[type=text],input[type=number],textarea,select{font-size:16px!important}
+  .staff{padding:4px;margin:6px 0}.staff.cardn>svg{max-height:150px}
+  .kbd{display:none}
+  .top .row.small{flex-wrap:nowrap;padding-bottom:6px!important}
+  .top .row.small>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .row.small>button{flex:none;min-height:36px}
+  /* đang trả lời: ẩn phần phụ để câu hỏi và ô nhập nằm trong một màn hình */
+  .card:has(#dBar,#sBar,#hBar,#nBar)>p,
+  .card:has(#dBar,#sBar,#hBar,#nBar) .seg,
+  .card:has(#dBar,#sBar,#hBar,#nBar) :is(#dHead,#sHead,#hHead,#nHead) :is(.stat,p,.row){display:none}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -1343,7 +1362,7 @@ function staffSVG(n,label,col){
 }
 
 /* ---------- cần đàn nhìn từ người chơi ---------- */
-const NUT=80,SC=1280,GAP=30,Y0=44,H=Y0+5*GAP+34;
+const NUT=80,SC=1280,GAP=window.innerWidth<600?46:30,Y0=44,H=Y0+5*GAP+34;
 const pos=f=>f<=0?0:SC*(1-Math.pow(2,-f/12));
 const ys=s=>Y0+(s-1)*GAP;
 const cxOf=f=>f===0?57:NUT+(pos(f-1)+pos(f))/2;
@@ -1381,7 +1400,7 @@ function boardSVG(o){
     const x1=f===0?34:NUT+pos(f-1),x2=f===0?NUT-3:NUT+pos(f);
     g+=`<rect class="nbc" data-act="nclick" data-s="${s}" data-f="${f}" x="${x1}" y="${ys(s)-GAP/2}" width="${x2-x1}" height="${GAP}" fill="transparent"/>`;
   }
-  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cần đàn nhìn từ người chơi: dây 1 ở trên, dây 6 ở dưới, ngăn 5 và 7 được tô màu" style="display:block;width:100%;min-width:${Math.round(W*.84)}px;height:auto">${g}</svg></div>`;
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cần đàn nhìn từ người chơi: dây 1 ở trên, dây 6 ở dưới, ngăn 5 và 7 được tô màu" style="display:block;width:100%;min-width:${Math.round(W*(window.innerWidth<600?.64:.84))}px;height:auto">${g}</svg></div>`;
 }
 
 /* ---------- chế độ theo bài: bấm các nốt của một ô nhịp trong bài đang tập ---------- */
@@ -1682,6 +1701,72 @@ db.auth.onAuthStateChange((ev,session)=>{
 ui('Đang lưu trên máy này');
 setInterval(()=>sync(false),5000);
 document.addEventListener('visibilitychange',()=>sync(document.visibilityState==='visible'));
+})();
+</script>
+<style id="kp-css">
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
+.kp.num{grid-template-columns:repeat(9,1fr)}
+@media(max-width:600px){
+  .card:has(.kp) .staff.cardn>svg{max-height:110px}
+  .card:has(.kp) p.small{display:none}
+  .card:has(.kp) h2{display:none}
+  .card:has(.kp) p{margin:.2rem 0}
+}
+.kp button{min-height:44px;padding:0;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:1.05rem;touch-action:manipulation}
+.kp button:active{background:var(--accbg)}
+input.kp-on{outline:2px solid var(--acc)}
+</style>
+<script id="kp-js">
+/* Trên màn hình cảm ứng: bấm nút thay cho bàn phím của máy */
+(function(){
+  if(!window.matchMedia('(pointer:coarse)').matches)return;
+  const view=document.getElementById('view');
+  const isNote=i=>/nốt/i.test(i.placeholder);
+  function build(){
+    const all=[...view.querySelectorAll('input[id^=dIn],input[id^=sIn],input[id^=hIn],input#tIn')];
+    if(!all.length||all[0].dataset.kp)return;
+    all.forEach(i=>{i.dataset.kp=1;i.readOnly=true;i.inputMode='none'});
+    const note=all.find(isNote),nums=all.filter(i=>i!==note);
+    let num=nums[0],last=note||num;
+    const mark=()=>nums.length>1&&nums.forEach(i=>i.classList.toggle('kp-on',i===num));
+    nums.forEach(i=>i.addEventListener('focus',()=>{num=i;mark()}));
+    mark();
+    const row=all[0].closest('.row');let anchor=row;
+    function pad(keys,cls,press){
+      const d=document.createElement('div');d.className='kp '+cls;
+      keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>press(k);d.appendChild(b)});
+      anchor.after(d);anchor=d;
+    }
+    const words=i=>i.value.split(' ').filter(Boolean);
+    const del=()=>{const w=words(last);w.pop();last.value=w.join(' ')};
+    if(note)pad(['Đô','Rê','Mi','Fa','Sol','La','Si','⌫','♯','♭'],'',k=>{
+      if(k==='⌫')return del();
+      const w=words(note);
+      if(k==='♯'||k==='♭'){if(w.length)w[w.length-1]=w[w.length-1].replace(/[♯♭]/,'')+k}
+      else if(note.placeholder==='Tên nốt')w.splice(0,w.length,k);
+      else w.push(k);
+      note.value=w.join(' ');last=note;
+    });
+    if(num){
+      const p=num.placeholder;
+      const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i));
+      const keys=p==='Dây'?range(1,6):p==='Ngăn'?['5','7']:/Ví dụ/.test(p)?range(1,4):range(0,15);
+      if(nums.length>1){ /* Ngăn 5 và 7: một hàng cho dây, một hàng cho ngăn */
+        nums.forEach(i=>pad((i.placeholder==='Dây'?range(1,6):['5','7']).map(k=>i.placeholder+' '+k),'',k=>{i.value=k.split(' ')[1];last=i}));
+        nums.forEach(i=>i.classList.remove('kp-on'));
+      }else pad(keys.concat('⌫'),'num',k=>{
+        if(k==='⌫'){last=num;return del()}
+        const w=words(num);
+        if(p==='Dây, phím'){if(w.length>=2)w.length=0;w.push(k)}
+        else if(/Ví dụ/.test(p))w.push(k);
+        else w.splice(0,w.length,k);
+        num.value=w.join(' ');last=num;
+      });
+    }
+    const card=row.closest('.card');if(card)card.scrollIntoView();
+  }
+  new MutationObserver(build).observe(view,{childList:true,subtree:true});
+  build();
 })();
 </script>
 </body>
