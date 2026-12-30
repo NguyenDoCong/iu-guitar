@@ -358,15 +358,16 @@ CHG.chk=el=>{S.checks[el.dataset.key]=el.checked;save();A.render()};
 let cur='nhan-not';
 /* hai hồ sơ: 'new' (người mới) và 'old' (người cũ), mỗi hồ sơ có menu riêng */
 const MENU={
-  new:[['bat-dau','Bắt đầu'],['ngan-1-3','Ngăn 1, 2, 3'],['bam-can-dan','Bấm trên cần đàn'],['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc']],
+  new:[['hom-nay','Hôm nay'],['luyen-them','Luyện thêm'],['tien-do','Tiến độ']],
   old:[['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['ngan-5-7','Ngăn 5 và 7'],['bam-can-dan','Bấm trên cần đàn'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc']]};
 const prof=()=>S.profile==='old'?'old':S.profile==='new'?'new':null;
 A.prof=prof;A.menu=MENU;
-A.home=()=>prof()==='old'?'nhan-not':'bat-dau';
+A.home=()=>prof()==='old'?'nhan-not':'hom-nay';
+const NEWMORE=['ngan-1-3','bam-can-dan','nhan-not','theo-bai','nhin-truoc','nguyen-tac'];
 function chooserHTML(){
-  return `<section class="card choose"><h2>Bạn muốn dùng phần nào?</h2><p>Chọn một hồ sơ. Bạn có thể đổi bất cứ lúc nào ở nút phía trên, dữ liệu luyện tập vẫn được giữ.</p>
-  <div class="two"><button class="pick" data-act="setprof" data-v="new"><b>Người mới</b><span>Có hướng dẫn từng bước. Bắt đầu từ dây buông và ngăn 1, 2, 3, có bảng nốt và gợi ý khi trả lời sai.</span></button>
-  <button class="pick" data-act="setprof" data-v="old"><b>Người cũ</b><span>Đầy đủ các phần luyện tập như bản gốc: Nhận nốt, Theo bài, Ngăn 5 và 7, Bấm trên cần đàn, Nhìn trước.</span></button></div></section>`;
+  return `<section style="max-width:460px;margin:0 auto;text-align:center;padding-top:64px"><h2>Bạn đã đọc được nốt nhạc chưa?</h2>
+  <button class="btn pri" style="width:100%;margin-top:14px;min-height:56px" data-act="setprof" data-v="new">Chưa, dạy tôi từ đầu</button>
+  <button class="btn" style="width:100%;margin-top:10px;min-height:56px" data-act="setprof" data-v="old">Rồi, tôi muốn luyện nhanh hơn</button></section>`;
 }
 function profBar(){
   const p=prof(),el=$('#prof');if(!el)return;if(!p){el.innerHTML='';return}
@@ -374,14 +375,14 @@ function profBar(){
 }
 ACT.setprof=b=>{S.profile=b.dataset.v;save();if(A.neck&&A.neck.D)A.neck.D.init=0;location.hash='';route()};
 A.render=function(){const t=A.views.find(v=>v[0]===cur);if(t)t[2]()};
-function navHTML(){const p=prof();profBar();NAV.innerHTML=p?MENU[p].filter(m=>A.views.some(v=>v[0]===m[0])).map(m=>`<button data-go="${m[0]}" class="${m[0]===cur?'on':''}" role="tab" aria-selected="${m[0]===cur}">${m[1]}</button>`).join(''):''}
+function navHTML(){const p=prof();document.body.classList.toggle('new',p==='new');profBar();NAV.innerHTML=p?MENU[p].filter(m=>A.views.some(v=>v[0]===m[0])).map(m=>`<button data-go="${m[0]}" class="${m[0]===cur?'on':''}" role="tab" aria-selected="${m[0]===cur}">${m[1]}</button>`).join(''):''}
 A.go=function(id){if(location.hash.slice(1)===id)route();else location.hash=id};
 function route(){
   const p=prof(),id=location.hash.slice(1)||A.home();
   if(A.cleanup){try{A.cleanup()}catch(e){}A.cleanup=null}
   A.onKey=null;
   if(!p){cur='';navHTML();V.innerHTML=chooserHTML();window.scrollTo(0,0);return}
-  cur=MENU[p].some(m=>m[0]===id)&&A.views.some(v=>v[0]===id)?id:A.home();
+  cur=(MENU[p].some(m=>m[0]===id)||(p==='new'&&NEWMORE.includes(id)))&&A.views.some(v=>v[0]===id)?id:A.home();
   navHTML();A.render();window.scrollTo(0,0);
 }
 $('#prof').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
@@ -1971,12 +1972,157 @@ A.views.push(['tien-do','Tiến độ',viewProgress],['nguyen-tac','Nguyên tắ
 A.start();
 })(App);
 </script>
+<style id="nm-css">
+body.new .sub,body.new #prof{display:none}
+body.new #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+body.new #nav button{min-height:48px;border:0;border-radius:0}
+body.new .top{position:static;backdrop-filter:none}
+body.new main{padding-bottom:90px}
+body.lesson .top,body.lesson #nav{display:none}
+body.lesson main{padding-bottom:12px}
+.nm{max-width:460px;margin:0 auto;text-align:center;padding-top:8px}
+.nm .w{width:100%;margin-top:10px;min-height:56px;font-size:1.1rem}
+.nm svg{width:100%;height:auto;display:block;margin:0 auto}
+.nm .staff{margin:8px auto;max-width:420px}
+.nm .staff svg{max-height:130px}
+.nm-top{display:flex;gap:10px;align-items:center}
+.nm-top .bar{flex:1}
+.nm-x{border:0;background:none;font-size:1.3rem;min-width:44px;min-height:44px;cursor:pointer;color:var(--mut)}
+.nm-ans{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(4,1fr)}
+.nm-ans.three{grid-template-columns:repeat(3,1fr)}
+.nm-ans button{min-height:52px}
+.nm-time{height:6px;margin:6px 0}
+@media(max-height:700px){.nm .fb svg{max-height:170px}.nm p{margin:.25rem 0}}
+</style>
+<script id="nm-js">
+/* Người mới: mỗi màn hình một việc. Tốc độ (thời gian mỗi câu, nhịp thêm nốt, số lựa chọn) theo chính người học. */
+(function(A){
+const {ACT,V,esc,today}=A;
+const NAMES=['Đô','Rê','Mi','Fa','Sol','La','Si'];
+/* nốt tự nhiên ở thế tay đầu, theo thứ tự học: [dây, ngăn, tên, bậc trên khuông] */
+const UNITS=[[1,0,'Mi',37],[1,1,'Fa',38],[1,3,'Sol',39],[2,0,'Si',34],[2,1,'Đô',35],[2,3,'Rê',36],[3,0,'Sol',32],[3,2,'La',33],
+ [4,0,'Rê',29],[4,2,'Mi',30],[4,3,'Fa',31],[5,0,'La',26],[5,2,'Si',27],[5,3,'Đô',28],[6,0,'Mi',23],[6,1,'Fa',24],[6,3,'Sol',25]];
+const LEN=10,device=()=>window.matchMedia('(pointer:coarse)').matches?'touch':'mouse';
+const data=()=>A.S.nm||(A.S.nm={active:3,intro:0,st:{},rt:{},total:0,fails:0,since:[],sessions:0,med:[]});
+const median=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const times=()=>data().rt[device()]||(data().rt[device()]=[]);
+/* null = chưa tính giờ. Sau 20 câu đúng: trung vị × 1,8 (3–20 giây); sai liền từ 2 câu thì thêm 30% mỗi câu */
+function limit(){
+  const t=times();if(t.length<20)return null;
+  let v=Math.min(20,Math.max(3,median(t)*1.8));
+  const f=data().fails;if(f>=2)v*=Math.pow(1.3,Math.min(f-1,4));
+  return Math.min(30,v);
+}
+const stat=i=>data().st[i]||(data().st[i]={n:0,ok:0,run:0});
+/* thêm một nốt khi ≥90% trong các câu gần nhất đúng và kịp giờ, và nốt nào đang học cũng đúng ít nhất 2 lần liền */
+function ready(){
+  const d=data();if(d.active>=UNITS.length||d.since.length<8)return false;
+  if(d.since.filter(Boolean).length/d.since.length<.9)return false;
+  for(let i=0;i<d.active;i++)if(stat(i).run<2)return false;
+  return true;
+}
+let L=null,tm=null,wait=null;
+const stop=()=>{clearInterval(tm);clearTimeout(wait);tm=wait=null};
+function pickNote(){
+  const d=data(),w=i=>i===L.last?0:(stat(i).run<2?4:1)+(i===d.active-1?1:0);
+  const ids=[...Array(d.active).keys()];let r=Math.random()*ids.reduce((a,i)=>a+w(i),0);
+  for(const i of ids){r-=w(i);if(r<0)return i}
+  return ids[0];
+}
+function neck(u){
+  const [s,f]=u,x0=40,open=44,cw=(360-x0-open-6)/4,y=k=>34+(k-1)*30;
+  const cx=k=>k===0?x0+open/2:x0+open+(k-.5)*cw;
+  let g=`<text x="${cx(0)}" y="16" font-size="12" text-anchor="middle" fill="currentColor">buông</text>`;
+  for(let k=1;k<=4;k++)g+=`<text x="${cx(k)}" y="16" font-size="14" text-anchor="middle" fill="currentColor">${k}</text>`;
+  g+=`<line x1="${x0+open}" x2="${x0+open}" y1="${y(1)-6}" y2="${y(6)+6}" stroke="currentColor" stroke-width="5"/>`;
+  for(let k=1;k<=4;k++)g+=`<line x1="${x0+open+k*cw}" x2="${x0+open+k*cw}" y1="${y(1)-6}" y2="${y(6)+6}" stroke="currentColor" opacity=".35"/>`;
+  for(let k=1;k<=6;k++)g+=`<line x1="${x0}" x2="354" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" opacity=".6" stroke-width="${1+(k-1)*.45}"/><text x="16" y="${y(k)+5}" font-size="14" text-anchor="middle" fill="currentColor">${k}</text>`;
+  g+=`<circle cx="${cx(f)}" cy="${y(s)}" r="12" fill="var(--acc)"/>`;
+  return `<div class="staff"><svg viewBox="0 0 360 200" role="img" aria-label="Cần đàn">${g}</svg></div>`;
+}
+const staff=u=>`<div class="staff">${M.render([M.singleBar({l:u[3]%7,a:0,o:Math.floor(u[3]/7)})],{u:44,W:260,count:false,fit:true})}</div>`;
+const where=u=>`Dây ${u[0]}${u[0]===1?' (mỏng nhất)':u[0]===6?' (dày nhất)':''}, ${u[1]?'ngăn '+u[1]:'để buông, không bấm'}`;
+const head=()=>`<div class="nm-top"><button class="nm-x" data-act="nmquit" aria-label="Thoát">✕</button><div class="bar"><i style="width:${L.done*100/LEN}%"></i></div><span class="small mut">${Math.min(L.done+1,LEN)}/${LEN}</span></div>`;
+function next(){
+  stop();if(!L)return;const d=data();
+  if(L.done>=LEN)return finish();
+  if(d.intro>=d.active&&ready()){d.active++;d.since=[];A.save()}
+  L.locked=false;
+  if(d.intro<d.active){
+    const u=UNITS[d.intro];L.mode='intro';
+    V.innerHTML=`<div class="nm">${head()}<p class="mut">Nốt mới</p><h2 class="big">${u[2]}</h2>${neck(u)}<p>${where(u)}.</p>${u[1]?'<p class="small mut"><b>Ngăn</b>: ô giữa hai thanh kim loại. Số ở trên hình là số ngăn.</p>':''}<p class="small mut">Có đàn thì bấm và gảy thử một lần.</p><button class="btn pri w" data-act="nmseen">Tôi nhớ rồi</button></div>`;
+    return;
+  }
+  const i=pickNote(),u=UNITS[i],s=stat(i);L.i=i;L.last=i;L.mode='ask';
+  const easy=d.total<20||d.fails>=2;
+  let opts=NAMES;
+  if(easy){
+    const pool=[...new Set(UNITS.slice(0,d.active).map(x=>x[2]).concat(NAMES))].filter(n=>n!==u[2]);
+    const near=pool.slice(0,Math.max(2,Math.min(d.active-1,pool.length))).sort(()=>Math.random()-.5).slice(0,2);
+    opts=NAMES.filter(n=>n===u[2]||near.includes(n));
+  }
+  /* quen dần với khuông nhạc: đúng 3 lần thì hiện thêm, đúng 6 lần thì thỉnh thoảng chỉ còn khuông */
+  const only=s.ok>=6&&Math.random()<.4;
+  let T=limit();if(T&&s.ok<3)T*=1.5;   /* nốt còn mới thì thêm thời gian */
+  L.T=T;
+  V.innerHTML=`<div class="nm">${head()}<p>${only?`Nốt trên khuông, ở <b>dây ${u[0]}</b>. Đó là nốt gì?`:'Chấm xanh là chỗ trên đàn. Đó là nốt gì?'}</p>${only?'':neck(u)}${s.ok>=3?staff(u):''}${only?'':`<p class="small mut">${where(u)}.</p>`}
+   ${T?'<div class="bar nm-time"><i id="nmBar" style="width:100%"></i></div>':''}<div class="nm-ans ${easy?'three':''}">${opts.map(n=>`<button class="btn" data-act="nmans" data-v="${n}">${n}</button>`).join('')}</div>
+   ${T?'':'<p class="small mut">Không tính giờ, cứ từ từ.</p>'}<div id="nmFb"></div></div>`;
+  L.t0=performance.now();
+  if(T)tm=setInterval(()=>{const left=1-(performance.now()-L.t0)/(T*1000),b=document.getElementById('nmBar');if(b)b.style.width=Math.max(0,left*100)+'%';if(left<=0)answer(null)},100);
+}
+function answer(name){
+  if(!L||L.mode!=='ask'||L.locked)return;L.locked=true;stop();
+  const d=data(),u=UNITS[L.i],s=stat(L.i),ok=name===u[2],rt=(performance.now()-L.t0)/1000;
+  s.n++;d.total++;L.done++;
+  d.since.push(ok?1:0);while(d.since.length>20)d.since.shift();
+  if(ok){s.ok++;s.run++;d.fails=0;L.ok++;if(rt<30){const t=times();t.push(Math.round(rt*10)/10);while(t.length>20)t.shift();L.rts.push(rt)}}
+  else{s.run=0;d.fails++}
+  const dd=A.S.drDay||(A.S.drDay={}),k=today()+'|nm',x=dd[k]||(dd[k]={n:0,ok:0});x.n++;if(ok)x.ok++;
+  A.save();
+  V.querySelectorAll('.nm-ans button').forEach(b=>{b.disabled=true;if(b.dataset.v===u[2])b.classList.add('ok');else if(b.dataset.v===name)b.classList.add('no')});
+  if(ok){wait=setTimeout(next,800);return}
+  V.querySelector('.nm').innerHTML=head()+`<div class="fb"><h2 class="fail">${name?'Chưa đúng':'Hết giờ'}</h2><p>Đây là nốt <b>${u[2]}</b>. ${where(u)}.</p>${neck(u)}${A.hint.box([A.hint.pos(u[0],u[1])])}<button class="btn pri w" data-act="nmnext">Tiếp tục</button></div>`;
+  L.mode='fb';
+}
+function finish(){
+  const d=data(),m=median(L.rts),prev=d.med.length?d.med[d.med.length-1]:null;
+  d.sessions++;if(m!=null){d.med.push(Math.round(m*10)/10);while(d.med.length>30)d.med.shift()}A.save();
+  const sec=v=>v.toFixed(1).replace('.',',');
+  const T=limit();
+  V.innerHTML=`<div class="nm"><h2 style="margin-top:40px">Xong buổi ${d.sessions}</h2><p class="big">${L.ok}/${LEN}</p><p>câu đúng</p>${m!=null?`<p>Bạn trả lời mất khoảng <b>${sec(m)} giây</b> mỗi câu${prev!=null&&m<prev-.2?`, <b class="pass">nhanh hơn</b> buổi trước (${sec(prev)} giây)`:''}.</p>`:''}${T?`<p class="small mut">Giới hạn hiện tại theo tốc độ của bạn: ${sec(T)} giây.</p>`:'<p class="small mut">App đang làm quen với tốc độ của bạn nên chưa tính giờ.</p>'}<button class="btn pri w" data-act="nmstart">Tập thêm 10 câu</button><button class="btn w" data-act="nmquit">Nghỉ, mai tập tiếp</button></div>`;
+  L.mode='end';
+}
+function home(){
+  stop();L=null;document.body.classList.remove('lesson');
+  const d=data(),u=UNITS[Math.min(d.active,UNITS.length)-1],known=[...new Set(UNITS.slice(0,d.intro).map(x=>x[2]))];
+  V.innerHTML=`<div class="nm" style="padding-top:48px"><p class="mut">Buổi ${d.sessions+1} · khoảng 3 đến 5 phút</p><h2>${d.intro?'Luyện dây '+u[0]:'Làm quen dây 1'}</h2><p>${d.intro?'Bạn đã gặp: <b>'+known.join(', ')+'</b>.':'Bạn sẽ nhận ra 3 nốt đầu tiên: <b>Mi, Fa, Sol</b>.'}</p><p class="small mut">Cầm đàn lên nếu có. Chưa có cũng không sao.</p><button class="btn pri w" data-act="nmstart">Bắt đầu</button></div>`;
+}
+function mount(){
+  home();
+  A.cleanup=()=>{stop();L=null;document.body.classList.remove('lesson')};
+  A.onKey=e=>{if(e.key==='Enter'&&L&&L.mode==='fb'&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}};
+}
+function more(){
+  const item=(v,t,d)=>`<button class="btn w" style="text-align:left" data-act="go" data-v="${v}"><b>${t}</b><br><span class="small mut">${d}</span></button>`;
+  V.innerHTML=`<div class="nm"><h2>Luyện thêm</h2>${item('ngan-1-3','Ngăn 1, 2, 3','Gõ tên nốt, có cả Fa♯')}${item('bam-can-dan','Bấm trên cần đàn','Chạm vào đúng chỗ trên đàn')}${item('nhan-not','Nhận nốt','Đọc nốt trên khuông nhạc')}${item('theo-bai','Theo bài','Luyện ngay trong bài đang tập')}${item('nhin-truoc','Nhìn trước','Mắt đi trước tay')}${item('nguyen-tac','Nguyên tắc','Cách tập thị tấu')}<button class="btn w" data-act="setprof" data-v="old">Tôi đã đọc được nốt: chuyển sang menu đầy đủ</button></div>`;
+}
+ACT.nmstart=()=>{L={done:0,ok:0,rts:[],last:-1};document.body.classList.add('lesson');window.scrollTo(0,0);next()};
+ACT.nmseen=()=>{if(L&&L.mode==='intro'){data().intro++;A.save();next()}};
+ACT.nmans=b=>answer(b.dataset.v);
+ACT.nmnext=()=>{if(L&&L.mode==='fb')next()};
+ACT.nmquit=()=>home();
+A.newflow={data,limit,UNITS,get L(){return L}};
+A.views.push(['hom-nay','Hôm nay',mount],['luyen-them','Luyện thêm',more]);
+A.start();
+})(App);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>'use strict';
 /* Đồng bộ tiến trình qua Supabase. Để trống 2 dòng dưới thì app chạy như cũ (chỉ lưu trên máy). */
 (function(){
-const SUPABASE_URL='https://jbwerntgssgsqayteqvj.supabase.co';   /* ví dụ: https://abcd.supabase.co */
-const SUPABASE_KEY='sb_publishable_BuXJwibC4PSVM8mL5vgxww_D6FHf6W9';   /* publishable (anon) key. KHÔNG dán secret / service_role key */
+const SUPABASE_URL='';   /* ví dụ: https://abcd.supabase.co */
+const SUPABASE_KEY='';   /* publishable (anon) key. KHÔNG dán secret / service_role key */
 if(!SUPABASE_URL||!SUPABASE_KEY||!window.supabase)return;
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
