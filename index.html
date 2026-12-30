@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1c2024;--ink:#e8e6e1;--mut:#a0a7ae;--line:#33393f;--acc:#57c0a4;--accbg:#1b3a33;--acc2:#f2a65f;--ok:#6fca83;--bad:#f1887e;--warn:#3a3216;--paper:#f3efe4}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:0 14px}
 .top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 h1{font-size:1.2rem;margin:.65rem 0 0;line-height:1.3}
@@ -80,6 +80,55 @@ svg text{font-family:system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .nbc{cursor:pointer}.nbc:hover{fill:var(--acc,#1a6b5a);fill-opacity:.2}
+
+
+/* ---------- giao diện mới: rõ hơn, thoáng hơn ---------- */
+:root{--sh:0 1px 2px rgba(30,40,35,.06),0 6px 18px rgba(30,40,35,.06)}
+@media(prefers-color-scheme:dark){:root{--sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+.wrap{max-width:900px;padding:0 16px}
+.top{box-shadow:0 2px 10px rgba(30,40,35,.06)}
+h1{font-size:1.3rem;margin:.7rem 0 0;letter-spacing:-.01em}
+h2{font-size:1.3rem;margin:0 0 .6rem;letter-spacing:-.01em}
+h3{font-size:1.08rem}
+.sub{font-size:.9rem;margin:.1rem 0 .4rem}
+.prof{display:flex;gap:6px;align-items:center;margin:2px 0 8px;flex-wrap:wrap}
+.prof .chip{padding:5px 14px;border-radius:999px;font-weight:600;text-align:center}
+.prof .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#nav{gap:4px;padding-bottom:0;border-top:1px solid var(--line);padding-top:8px;margin-bottom:0;scrollbar-width:thin}
+#nav button{border:0;border-radius:10px 10px 0 0;padding:9px 14px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--mut)}
+#nav button:hover{color:var(--ink);background:var(--accbg)}
+#nav button.on{background:transparent;color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.card{border-radius:18px;padding:22px;margin:16px 0;box-shadow:var(--sh);border-color:transparent}
+.card .card{box-shadow:none}
+.cardn{border-radius:14px}
+.btn{padding:11px 20px;border-radius:12px;font-size:1rem;min-height:44px}
+.btn.sm{padding:7px 13px;min-height:36px;font-size:.9rem}
+.btn.pri{box-shadow:0 2px 6px rgba(23,105,90,.3)}
+.chip{padding:9px 14px;border-radius:12px;font-size:.95rem;min-height:40px}
+.seg{gap:8px}
+.stat{gap:12px}
+.stat div{padding:10px 16px;border-radius:14px;background:var(--accbg);font-size:.9rem;min-width:84px;text-align:center}
+.stat b{font-size:1.4rem;color:var(--acc)}
+.bar{height:12px;border-radius:8px}
+.tb td,.tb th{padding:10px 11px}
+.tb tr:nth-child(even) td{background:rgba(120,130,120,.05)}
+.small{font-size:.9rem}
+input[type=text]{font-size:1.15rem;padding:10px 12px;border-radius:10px;border:2px solid var(--line)}
+input[type=text]:focus{outline:none;border-color:var(--acc)}
+.big{font-size:2.4rem}
+.choose{text-align:center;padding:28px 22px}
+.choose .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pick{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;min-height:150px}
+.pick b{font-size:1.3rem;color:var(--acc)}
+.pick span{color:var(--mut);font-size:.95rem;line-height:1.5}
+.pick:hover,.pick:focus-visible{border-color:var(--acc);background:var(--accbg);outline:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:560px){
+  body{font-size:16.5px}.card{padding:16px;border-radius:16px;margin:12px 0}
+  .choose .two{grid-template-columns:1fr}.pick{min-height:0}
+  #nav button{padding:9px 11px;font-size:.92rem}
+  .stat div{flex:1 1 40%}
+}
 </style>
 <style id="mobile-fix">
 @media(max-width:600px){
@@ -91,6 +140,7 @@ svg text{font-family:system-ui,sans-serif}
   input[type=text],input[type=number],textarea,select{font-size:16px!important}
   .staff{padding:4px;margin:6px 0}.staff.cardn>svg{max-height:150px}
   .kbd{display:none}
+  body:has(#dBar,#sBar,#hBar,#nBar) .prof{display:none}
   .top .row.small{flex-wrap:nowrap;padding-bottom:6px!important}
   .top .row.small>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .top .row.small>button{flex:none;min-height:44px}
@@ -99,6 +149,8 @@ svg text{font-family:system-ui,sans-serif}
   .card:has(#dBar,#sBar,#hBar,#nBar) .seg,
   .card:has(#dBar,#sBar,#hBar,#nBar) :is(#dHead,#sHead,#hHead,#nHead) :is(.stat,p,.row){display:none}
 }
+/* nút "Câu tiếp" luôn nằm trong tầm mắt, kể cả khi phần giải thích dài */
+.card div.center:has(>[data-act$=again]){position:sticky;bottom:0;z-index:4;background:var(--card);padding:8px 0}
 @media(min-width:601px) and (max-height:900px){
   /* màn hình thấp (laptop, 1600x900): khi đang hỏi và khi chấm, thu gọn để nút "Câu tiếp" không bị khuất */
   .top{position:static}.sub{display:none}
@@ -119,8 +171,8 @@ svg text{font-family:system-ui,sans-serif}
 <body>
 <header class="top"><div class="wrap">
 <h1>Luyện thị tấu guitar cổ điển</h1>
-<p class="sub">Đọc nốt trên khuông và cần đàn · luyện nốt theo bài · nhìn trước một ô nhịp · tiến độ</p>
-<nav id="nav" aria-label="Các phần"></nav>
+<p class="sub">Đọc nốt trên khuông và nhớ chỗ bấm trên cần đàn, mỗi ngày vài phút</p>
+<div id="prof" class="prof"></div><nav id="nav" aria-label="Các phần"></nav>
 </div></header>
 <main id="view" class="wrap" tabindex="-1"></main>
 <script>'use strict';
@@ -304,16 +356,35 @@ CHG.chk=el=>{S.checks[el.dataset.key]=el.checked;save();A.render()};
 
 /* điều hướng */
 let cur='nhan-not';
+/* hai hồ sơ: 'new' (người mới) và 'old' (người cũ), mỗi hồ sơ có menu riêng */
+const MENU={
+  new:[['bat-dau','Bắt đầu'],['ngan-1-3','Ngăn 1, 2, 3'],['bam-can-dan','Bấm trên cần đàn'],['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc']],
+  old:[['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['ngan-5-7','Ngăn 5 và 7'],['bam-can-dan','Bấm trên cần đàn'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc']]};
+const prof=()=>S.profile==='old'?'old':S.profile==='new'?'new':null;
+A.prof=prof;A.menu=MENU;
+A.home=()=>prof()==='old'?'nhan-not':'bat-dau';
+function chooserHTML(){
+  return `<section class="card choose"><h2>Bạn muốn dùng phần nào?</h2><p>Chọn một hồ sơ. Bạn có thể đổi bất cứ lúc nào ở nút phía trên, dữ liệu luyện tập vẫn được giữ.</p>
+  <div class="two"><button class="pick" data-act="setprof" data-v="new"><b>Người mới</b><span>Có hướng dẫn từng bước. Bắt đầu từ dây buông và ngăn 1, 2, 3, có bảng nốt và gợi ý khi trả lời sai.</span></button>
+  <button class="pick" data-act="setprof" data-v="old"><b>Người cũ</b><span>Đầy đủ các phần luyện tập như bản gốc: Nhận nốt, Theo bài, Ngăn 5 và 7, Bấm trên cần đàn, Nhìn trước.</span></button></div></section>`;
+}
+function profBar(){
+  const p=prof(),el=$('#prof');if(!el)return;if(!p){el.innerHTML='';return}
+  el.innerHTML=`<span class="small mut">Hồ sơ:</span> <button class="chip ${p==='new'?'on':''}" data-act="setprof" data-v="new">Người mới</button><button class="chip ${p==='old'?'on':''}" data-act="setprof" data-v="old">Người cũ</button>`;
+}
+ACT.setprof=b=>{S.profile=b.dataset.v;save();if(A.neck&&A.neck.D)A.neck.D.init=0;location.hash='';route()};
 A.render=function(){const t=A.views.find(v=>v[0]===cur);if(t)t[2]()};
-function navHTML(){NAV.innerHTML=A.views.map(v=>`<button data-go="${v[0]}" class="${v[0]===cur?'on':''}" role="tab" aria-selected="${v[0]===cur}">${v[1]}</button>`).join('')}
+function navHTML(){const p=prof();profBar();NAV.innerHTML=p?MENU[p].filter(m=>A.views.some(v=>v[0]===m[0])).map(m=>`<button data-go="${m[0]}" class="${m[0]===cur?'on':''}" role="tab" aria-selected="${m[0]===cur}">${m[1]}</button>`).join(''):''}
 A.go=function(id){if(location.hash.slice(1)===id)route();else location.hash=id};
 function route(){
-  const id=location.hash.slice(1)||'nhan-not';
+  const p=prof(),id=location.hash.slice(1)||A.home();
   if(A.cleanup){try{A.cleanup()}catch(e){}A.cleanup=null}
   A.onKey=null;
-  cur=A.views.some(v=>v[0]===id)?id:'nhan-not';
+  if(!p){cur='';navHTML();V.innerHTML=chooserHTML();window.scrollTo(0,0);return}
+  cur=MENU[p].some(m=>m[0]===id)&&A.views.some(v=>v[0]===id)?id:A.home();
   navHTML();A.render();window.scrollTo(0,0);
 }
+$('#prof').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
 NAV.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)A.go(b.dataset.go)});
 V.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
 V.addEventListener('change',e=>{const b=e.target.closest('[data-chg]');if(b&&CHG[b.dataset.chg])CHG[b.dataset.chg](b,e)});
@@ -1108,7 +1179,87 @@ A.views.splice(i+1,0,['theo-bai','Theo bài',mount]);
 })(App);
 </script>
 <script>'use strict';
-/* Ngăn 5 và 7: thuộc các nốt ở thế tay V và VII trên 6 dây.
+/* Gợi ý cách tự suy ra đáp án khi trả lời sai (thay vì chỉ đưa đáp án) */
+(function(A){
+const PCN=['Đô','Đô♯','Rê','Rê♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const LN=['Đô','Rê','Mi','Fa','Sol','La','Si'];
+/* vị trí trên đàn: dựa vào mốc gần nhất trên cùng dây (buông, ngăn 5, 7, 12) */
+function pos(s,f){
+  if(f===5&&[2,4,5,6].includes(s)){
+    const nm=PCN[(M.OPEN[s]+5)%12];
+    return `Ngăn 5 của dây ${s} trùng với dây buông của dây ${s-1}, cũng là <b>${nm}</b>. Nếu thấy lạ, hãy dò lại bằng cách đếm từng ngăn từ dây buông.`;
+  }
+  if(f===0)return `Dây ${s} buông là <b>${PCN[M.OPEN[s]%12]}</b>. Nhớ tên sáu dây buông, từ dây 1 đến dây 6: Mi, Si, Sol, Rê, La, Mi.`;
+  if(f===12)return `Ngăn 12 trùng tên với dây buông nhưng cao hơn một quãng tám: dây ${s} buông là <b>${PCN[M.OPEN[s]%12]}</b>, nên ngăn 12 cũng là ${PCN[M.OPEN[s]%12]}.`;
+  const lms=[0,5,7,12].filter(x=>x!==f).sort((a,b)=>Math.abs(a-f)-Math.abs(b-f)||a-b);
+  const lm=lms[0],k=Math.abs(f-lm),dir=f>lm?'lên':'xuống';
+  const chain=[];
+  for(let i=0;i<=k;i++){const fr=lm+(f>lm?i:-i);chain.push(PCN[(M.OPEN[s]+fr)%12])}
+  const lmName=PCN[(M.OPEN[s]+lm)%12];
+  return `Mốc gần nhất: dây ${s} ${lm===0?'buông':'ngăn '+lm} là <b>${lmName}</b>. Từ đó đi ${dir} ${k} ngăn (mỗi ngăn là nửa cung): ${chain.join(' → ')}. Chú ý Mi đến Fa và Si đến Đô chỉ cách nhau nửa cung, không có nốt ♯ ở giữa.`;
+}
+/* nốt trên khuông: dựa vào dòng kẻ gần nhất, d là chỉ số bậc (Mi dòng 1 = 30) */
+function staff(d,alt){
+  const lines=[30,32,34,36,38],nm=x=>LN[((x%7)+7)%7];
+  const a=lines.slice().sort((x,y)=>Math.abs(x-d)-Math.abs(y-d)||x-y)[0],diff=d-a,k=lines.indexOf(a)+1;
+  let t;
+  if(diff===0)t=`Nốt nằm đúng trên dòng kẻ thứ ${k} (đếm từ dưới lên), dòng này là <b>${nm(a)}</b>.`;
+  else if(Math.abs(diff)===1)t=`Nốt nằm ${diff>0?'ngay trên':'ngay dưới'} dòng kẻ thứ ${k} (dòng này là ${nm(a)}), tức là một bậc ${diff>0?'trên':'dưới'} ${nm(a)} nên là <b>${nm(d)}</b>.`;
+  else{
+    const ch=[];for(let i=0;i<=Math.abs(diff);i++)ch.push(nm(a+(diff>0?i:-i)));
+    t=`Nốt nằm ${diff>0?'trên':'dưới'} khuông${d<30||d>38?' (có dòng kẻ phụ)':''}. Từ dòng kẻ thứ ${k} (${nm(a)}) đếm ${Math.abs(diff)} bậc ${diff>0?'lên':'xuống'}: ${ch.join(' → ')}.`;
+  }
+  if(alt)t+=' Dấu ♯ trước nốt nghĩa là nâng nốt lên nửa cung.';
+  return t;
+}
+function box(lines){return `<div class="cardn" style="padding:10px 14px;margin:8px 0;text-align:left"><b>Cách nhớ</b>${lines.map(l=>`<p style="margin:4px 0">${l}</p>`).join('')}</div>`}
+A.hint={pos,staff,box};
+})(App);
+</script>
+<script>'use strict';
+/* Ôn giãn cách (hộp Leitner): nốt trả lời đúng thì lần sau hỏi lại muộn hơn (10 phút, 1 ngày, 3 ngày, 7 ngày, 16 ngày),
+   trả lời sai thì quay về hộp đầu và được hỏi lại sau khoảng 1 phút. Dữ liệu nằm trong S().srs[phần][khóa]={b:hộp,d:hạn}. */
+(function(A){
+const MIN=60000,H=60*MIN,DAY=24*H;
+const INT=[1*MIN,10*MIN,20*H,3*DAY,7*DAY,16*DAY];   /* thời gian chờ theo hộp 0..5 */
+const store=sec=>{const s=A.S;return (s.srs||(s.srs={}))[sec]||(s.srs[sec]={})};
+const rnd=n=>Math.floor(Math.random()*n);
+/* slow=true: trả lời đúng nhưng chậm, giữ nguyên hộp và hỏi lại sau 10 phút */
+function mark(sec,key,ok,slow){
+  const st=store(sec),it=st[key]||{b:-1,d:0},now=Date.now();
+  if(ok&&slow)it.b=Math.max(1,it.b);
+  else it.b=ok?Math.min(5,it.b<0?1:it.b+1):0;
+  it.d=now+INT[ok&&slow?1:it.b];
+  st[key]=it;
+}
+/* thời gian trả lời (giây) của 20 câu gần nhất */
+function rtPush(sec,x){const s=A.S,a=(s.rt||(s.rt={}))[sec]||(s.rt[sec]=[]);a.push(Math.round(x*10)/10);while(a.length>20)a.shift()}
+function rtMedian(sec){const a=((A.S.rt||{})[sec]||[]).slice().sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function rtText(sec){const m=rtMedian(sec);return m==null?'':`Thời gian trả lời trung vị (20 câu gần nhất): <b>${m.toFixed(1).replace('.',',')} giây</b>. Mục tiêu: dưới 4 giây.`}
+/* chọn một mục: ưu tiên mục đã đến hạn (hộp thấp trước), rồi mục mới, rồi mục sắp đến hạn nhất */
+function pick(sec,items,keyOf,lastKey){
+  const st=store(sec),now=Date.now();
+  let pool=items.filter(x=>keyOf(x)!==lastKey);if(!pool.length)pool=items;
+  const due=pool.filter(x=>{const i=st[keyOf(x)];return i&&i.d<=now}).sort((a,b)=>st[keyOf(a)].b-st[keyOf(b)].b||st[keyOf(a)].d-st[keyOf(b)].d);
+  if(due.length)return due[rnd(Math.min(3,due.length))];
+  const fresh=pool.filter(x=>!st[keyOf(x)]);
+  if(fresh.length)return fresh[rnd(fresh.length)];
+  return pool.slice().sort((a,b)=>st[keyOf(a)].d-st[keyOf(b)].d)[0];
+}
+function info(sec,items,keyOf){
+  const st=store(sec),now=Date.now();let due=0,fresh=0,solid=0;
+  items.forEach(x=>{const i=st[keyOf(x)];if(!i)fresh++;else{if(i.d<=now)due++;if(i.b>=3)solid++}});
+  return{due,fresh,solid,total:items.length};
+}
+function text(inf){
+  return `Ôn giãn cách: cần ôn ngay <b>${inf.due}</b> nốt, chưa gặp lần nào <b>${inf.fresh}</b>, đã thuộc chắc <b>${inf.solid}/${inf.total}</b>.`;
+}
+function reset(sec){const s=A.S;if(s.srs)delete s.srs[sec];if(s.rt)delete s.rt[sec]}
+A.srs={mark,pick,info,text,reset,INT,rtPush,rtText};
+})(App);
+</script>
+<script>'use strict';
+/* Học thuộc nốt theo ngăn: bản dựng chung cho "Ngăn 5 và 7" (người cũ) và "Ngăn 1, 2, 3" (người mới).
    Cấp đầu cho sẵn dây và ngăn, rồi bỏ dần gợi ý. Đúng 10 câu liên tiếp thì lên cấp. */
 (function(A){
 const {ACT,V,esc,$,today}=A;
@@ -1116,33 +1267,33 @@ const S=()=>A.S,PA=A.drill.parse;
 const PCN=['Đô','Đô♯','Rê','Rê♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
 const LET=[0,0,1,1,2,3,3,4,4,5,5,6],BLACK=[0,1,0,1,0,0,1,0,1,0,1,0];
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
-
+function make(O){
 /* 12 nốt: dây 1–6 × ngăn 5, 7 (cao độ ghi trên khuông, cao hơn âm thật một quãng tám) */
 const NOTES=[];
-for(let s=1;s<=6;s++)[5,7].forEach(f=>{
+for(let s=1;s<=6;s++)O.frets.forEach(f=>{
   const midi=M.OPEN[s]+f,pc=midi%12,oct=Math.floor(midi/12)-1;
+  if(O.nat&&BLACK[pc]&&pc!==6)return;
   NOTES.push({s,f,midi,pc,d:oct*7+LET[pc],alt:BLACK[pc],name:PCN[pc]});
 });
 const key=n=>n.s+'-'+n.f;
 
 /* ---------- các cấp ---------- */
-const LV=[
- {pool:[5],staff:1,neck:1,text:'sf',ask:'n',T:12,d:'Chỉ ngăn 5. Cho sẵn khuông, cần đàn, dây và ngăn: gõ tên nốt'},
- {pool:[7],staff:1,neck:1,text:'sf',ask:'n',T:12,d:'Chỉ ngăn 7. Cho sẵn khuông, cần đàn, dây và ngăn: gõ tên nốt'},
- {pool:[5,7],staff:1,neck:1,text:'sf',ask:'n',T:12,d:'Trộn ngăn 5 và 7, vẫn cho sẵn dây và ngăn: gõ tên nốt'},
- {pool:[5,7],neck:1,text:'',ask:'n',T:9,d:'Chỉ còn cần đàn có chấm, bỏ khuông và chữ gợi ý: gõ tên nốt'},
- {pool:[5,7],staff:1,text:'s',ask:'n',T:9,d:'Chỉ có khuông và số dây (không cho ngăn): gõ tên nốt'},
- {pool:[5,7],staff:1,text:'',ask:'nf',T:10,d:'Chỉ có khuông: gõ tên nốt và ngăn (5 hay 7)'},
- {pool:[5,7],staff:1,text:'',ask:'nsf',T:12,d:'Chỉ có khuông: gõ tên nốt, dây và ngăn'},
- {pool:[5,7],text:'sN',ask:'f',T:6,d:'Cho dây và tên nốt: gõ ngăn (5 hay 7)'},
- {pool:[5,7],text:'sf',ask:'n',T:4,d:'Chỉ có chữ "dây … ngăn …": gõ tên nốt, không có hình'},
- {mix:true,T:0,d:'Trộn các dạng của cấp 4–9, thời gian ngắn'}];
+const F=O.frets,FT=F.join(', ');
+const LV=F.map(f=>({pool:[f],staff:1,neck:1,text:'sf',ask:'n',T:12+O.xT,d:`Chỉ ngăn ${f}. Cho sẵn khuông, cần đàn, dây và ngăn: gõ tên nốt`}))
+ .concat([{pool:F,staff:1,neck:1,text:'sf',ask:'n',T:12+O.xT,d:`Trộn các ngăn ${FT}, vẫn cho sẵn dây và ngăn: gõ tên nốt`},
+ {pool:F,neck:1,text:'',ask:'n',T:9+O.xT,d:'Chỉ còn cần đàn có chấm, bỏ khuông và chữ gợi ý: gõ tên nốt'},
+ {pool:F,staff:1,text:'s',ask:'n',T:9+O.xT,d:'Chỉ có khuông và số dây (không cho ngăn): gõ tên nốt'},
+ {pool:F,staff:1,text:'',ask:'nf',T:10+O.xT,d:`Chỉ có khuông: gõ tên nốt và ngăn (${O.pt})`},
+ {pool:F,staff:1,text:'',ask:'nsf',T:12+O.xT,d:'Chỉ có khuông: gõ tên nốt, dây và ngăn'},
+ {pool:F,text:'sN',ask:'f',T:6+O.xT,d:`Cho dây và tên nốt: gõ ngăn (${O.pt})`},
+ {pool:F,text:'sf',ask:'n',T:4+O.xT,d:'Chỉ có chữ "dây … ngăn …": gõ tên nốt, không có hình'},
+ {mix:true,T:0,d:'Trộn các dạng của cấp '+(F.length+2)+'–'+(F.length+7)+', thời gian ngắn'}]);
 const MAXL=LV.length;
 
 /* ---------- trạng thái ---------- */
 function st(){
   const s=S();
-  return s.high57||(s.high57={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}});
+  return s[O.id]||(s[O.id]={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}});
 }
 function wpick(items){
   const t=st();let r=Math.random()*items.reduce((a,x)=>a+1+Math.min(t.miss[key(x)]||0,4),0);
@@ -1152,15 +1303,15 @@ function wpick(items){
 let last=null;
 function gen(L){
   let cfg=LV[L-1],T=cfg.T;
-  if(cfg.mix){cfg=LV[3+rnd(6)];T=Math.max(4,Math.round(cfg.T*.8))}
+  if(cfg.mix){cfg=LV[F.length+1+rnd(6)];T=Math.max(4,Math.round(cfg.T*.8))}
   let pool=NOTES.filter(n=>cfg.pool.includes(n.f)&&key(n)!==last);
-  const n=wpick(pool);last=key(n);
+  const n=A.srs.pick(O.id,pool,key,last);last=key(n);
   return{cfg,n,T,fields:cfg.ask==='n'?['Tên nốt']:cfg.ask==='nf'?['Tên nốt','Ngăn']:cfg.ask==='nsf'?['Tên nốt','Dây','Ngăn']:['Ngăn']};
 }
 function promptOf(q){
   const c=q.cfg,n=q.n;
   const lines={sf:`<b>Dây ${n.s}, ngăn ${n.f}</b>`,s:`<b>Dây ${n.s}</b>`,sN:`<b>Dây ${n.s}</b>, nốt <b>${n.name}</b>`,'':''}[c.text];
-  const ask={n:'Gõ <b>tên nốt</b>',nf:'Gõ <b>tên nốt</b> và <b>ngăn</b> (5 hay 7)',nsf:'Gõ <b>tên nốt</b>, <b>dây</b> và <b>ngăn</b> (nốt này nằm ở ngăn 5 hoặc 7)',f:'Nốt này ở <b>ngăn mấy</b>? (5 hay 7)'}[c.ask];
+  const ask={n:'Gõ <b>tên nốt</b>',nf:'Gõ <b>tên nốt</b> và <b>ngăn</b> ('+O.pt+')',nsf:'Gõ <b>tên nốt</b>, <b>dây</b> và <b>ngăn</b> (nốt này nằm ở ngăn '+O.pt2+')',f:'Nốt này ở <b>ngăn mấy</b>? ('+O.pt+')'}[c.ask];
   return (lines?lines+'. ':'')+ask;
 }
 
@@ -1180,7 +1331,7 @@ function staffSVG(n,label,col){
   return s+'</svg>';
 }
 function neckSVG(n){
-  const lo=5,cols=4,cw=68,x0=52,y0=34,gap=30,y=s=>y0+(s-1)*gap,W=x0+cols*cw+16,H=y0+5*gap+22;
+  const lo=O.lo,cols=4,cw=68,x0=52,y0=34,gap=30,y=s=>y0+(s-1)*gap,W=x0+cols*cw+16,H=y0+5*gap+22;
   let g='';
   for(let i=0;i<=cols;i++)g+=`<line x1="${x0+i*cw}" y1="${y(1)-4}" x2="${x0+i*cw}" y2="${y(6)+4}" stroke="currentColor" stroke-opacity=".4" stroke-width="1.4"/>`;
   for(let s2=1;s2<=6;s2++)g+=`<line x1="${x0}" y1="${y(s2)}" x2="${x0+cols*cw}" y2="${y(s2)}" stroke="currentColor" stroke-opacity=".6" stroke-width="${1+(s2-1)*.45}"/><text x="${x0-14}" y="${y(s2)+4}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".7">${s2}</text>`;
@@ -1190,7 +1341,7 @@ function neckSVG(n){
   return `<svg viewBox="0 0 ${W} ${H}" style="display:block;margin:0 auto;width:100%;max-width:420px;height:auto" role="img" aria-label="Cần đàn">${g}</svg>`;
 }
 function tableHTML(){
-  return `<div class="scroll"><table class="tb"><tr><th>Dây</th><th>Ngăn 5</th><th>Ngăn 7</th></tr>${[1,2,3,4,5,6].map(s=>`<tr><td>${s}</td>${[5,7].map(f=>`<td>${NOTES.find(n=>n.s===s&&n.f===f).name}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  return `<div class="scroll"><table class="tb"><tr><th>Dây</th>${F.map(f=>`<th>Ngăn ${f}</th>`).join('')}</tr>${[1,2,3,4,5,6].map(s=>`<tr><td>${s}</td>${F.map(f=>{const x=NOTES.find(n=>n.s===s&&n.f===f);return `<td>${x?x.name:'-'}</td>`}).join('')}</tr>`).join('')}</table></div>`;
 }
 
 /* ---------- chấm ---------- */
@@ -1217,45 +1368,55 @@ function startT(sec,cb){
     if(left<=0){stopT();cb()}
   },100);
 }
-function record(q,res){
+function record(q,res,rt){
   const t=st();let up=false;
-  const dd=S().drDay||(S().drDay={}),k=today()+'|high57',d=dd[k]||(dd[k]={n:0,ok:0});
+  const dd=S().drDay||(S().drDay={}),k=today()+'|'+O.id,d=dd[k]||(dd[k]={n:0,ok:0});
   t.n++;d.n++;
-  const kk=key(q.n);t.miss[kk]=Math.max(0,(t.miss[kk]||0)+(res.ok?-1:1));
+  const kk=key(q.n);t.miss[kk]=Math.max(0,(t.miss[kk]||0)+(res.ok?-1:1));const slow=res.ok&&rt!=null&&rt>Math.max(4,.6*q.T);D.slow=slow;D.rt=rt;A.srs.mark(O.id,kk,res.ok,slow);if(rt!=null)A.srs.rtPush(O.id,rt);
   if(res.ok){t.ok++;d.ok++;t.streak++;if(t.streak>t.best)t.best=t.streak;if(t.streak>=10&&t.lvl<MAXL){t.lvl++;t.streak=0;up=true}}
   else t.streak=0;
   A.save();return up;
 }
 function next(){
   const L=st().lvl;D.q=gen(L);D.res=null;D.up=false;D.st='ask';D.rc=false;
-  startT(D.q.T,submit);drawHead();draw();
+  D.t0=performance.now();startT(D.q.T,submit);drawHead();draw();
 }
 function submit(){
   if(D.st!=='ask')return;
   stopT();
   const v=D.q.fields.map((_,i)=>{const e=$('#hIn'+i);return e?e.value:''});
-  D.vals=v;D.res=evalQ(D.q,v);D.up=record(D.q,D.res);D.st='fb';drawHead();draw();
+  D.vals=v;D.res=evalQ(D.q,v);const timeout=performance.now()-D.t0>=D.q.T*1000-150;D.up=record(D.q,D.res,timeout?null:(performance.now()-D.t0)/1000);D.st='fb';drawHead();draw();
 }
 
 /* ---------- giao diện ---------- */
+function poolNow(){const c=LV[st().lvl-1];return c.pool?NOTES.filter(n=>c.pool.includes(n.f)):NOTES}
+function srsInfo(){return A.srs.info(O.id,poolNow(),key)}
+function fbExtra(n,ok){
+  let h='';
+  if(D.rt!=null)h+=`<p class="center small">Thời gian: <b>${D.rt.toFixed(1).replace('.',',')} giây</b>${D.slow?'. Đúng nhưng hơi chậm, nốt này sẽ được ôn lại sớm':''}</p>`;
+  if(!ok)h+=A.hint.box([A.hint.pos(n.s,n.f),A.hint.staff(n.d,n.alt)]);
+  return h;
+}
 function drawHead(){
   const el=$('#hHead');if(!el)return;
   const t=st();
-  el.innerHTML=`<div class="stat"><div><b>${t.lvl}/${MAXL}</b>cấp</div><div><b>${t.streak}/10</b>chuỗi đúng</div><div><b>${t.ok}/${t.n}</b>câu đúng</div><div><b>${t.best}</b>chuỗi dài nhất</div></div>
+  el.innerHTML=`${A.session?A.session.banner(O.id):''}<div class="stat"><div><b>${t.lvl}/${MAXL}</b>cấp</div><div><b>${t.streak}/10</b>chuỗi đúng</div><div><b>${t.ok}/${t.n}</b>câu đúng</div><div><b>${t.best}</b>chuỗi dài nhất</div></div>
   <div class="bar"><i style="width:${Math.min(100,t.streak*10)}%"></i></div>
+  <p class="small">${A.srs.text(srsInfo())}</p>
+  <p class="small mut">${A.srs.rtText(O.id)}</p>
   <p class="small mut">Cấp ${t.lvl}: ${LV[t.lvl-1].d}. Đúng 10 câu liên tiếp thì lên cấp. Độ khó và thời gian do app quyết định.</p>
-  <div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn sm no" data-act="hreset">${D.rc?'Bấm lần nữa: xóa hết dữ liệu phần này':'Làm lại từ đầu (xóa dữ liệu phần này)'}</button></div>`;
+  <div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn sm no" data-act="${O.P}reset">${D.rc?'Bấm lần nữa: xóa hết dữ liệu phần này':'Làm lại từ đầu (xóa dữ liệu phần này)'}</button></div>`;
 }
 function inputsHTML(q){
   const n=q.fields.length;
-  return `<div class="row" style="justify-content:center;flex-wrap:wrap">${q.fields.map((p,i)=>`<input type="text" id="hIn${i}" data-enter="${i<n-1?'hfocus'+(i+1):'hsubmit'}" placeholder="${p}" autocomplete="off" autocapitalize="off" spellcheck="false" ${p==='Tên nốt'?'':'inputmode="numeric"'} style="width:${p==='Tên nốt'?'150':'90'}px">`).join('')}<button class="btn pri" data-act="hsubmit">Gửi</button></div>`;
+  return `<div class="row" style="justify-content:center;flex-wrap:wrap">${q.fields.map((p,i)=>`<input type="text" id="hIn${i}" data-enter="${i<n-1?O.P+'focus'+(i+1):O.P+'submit'}" placeholder="${p}" autocomplete="off" autocapitalize="off" spellcheck="false" ${p==='Tên nốt'?'':'inputmode="numeric"'} style="width:${p==='Tên nốt'?'150':'90'}px">`).join('')}<button class="btn pri" data-act="${O.P}submit">Gửi</button></div>`;
 }
 function draw(){
   const el=$('#hBody');if(!el)return;const q=D.q;let h='';
   if(D.st==='idle'){
-    h=`<div class="center"><p>Màn hình hiện một nốt ở ngăn 5 hoặc ngăn 7 trên một dây. Cấp đầu cho sẵn khuông, cần đàn, dây và ngăn, bạn chỉ gõ tên nốt. Càng lên cấp càng bỏ gợi ý, cuối cùng là nhớ thẳng "dây … ngăn …" ra tên nốt.</p><button class="btn pri" data-act="hstart">Bắt đầu</button></div>
-    <h3 style="margin-top:14px">Bảng nốt ngăn 5 và ngăn 7</h3>${tableHTML()}
-    <p class="small mut">Mẹo nhớ: ngăn 5 của dây nào cũng bằng tên dây buông của dây mỏng hơn liền kề (trừ dây 1 và dây 3). Ngăn 7 bằng ngăn 5 cùng dây, lên một cung (La thành Si, Mi thành Fa♯, Đô thành Rê, Sol thành La, Rê thành Mi).</p>`;
+    h=`<div class="center"><p>${O.idle} Cấp đầu cho sẵn khuông, cần đàn, dây và ngăn, bạn chỉ gõ tên nốt. Càng lên cấp càng bỏ gợi ý, cuối cùng là nhớ thẳng "dây … ngăn …" ra tên nốt.</p><button class="btn pri" data-act="${O.P}start">Bắt đầu</button></div>
+    <h3 style="margin-top:14px">Bảng nốt ${O.tbl}</h3>${tableHTML()}
+    <p class="small mut">${O.tip}</p>`;
   }else if(D.st==='ask'){
     h=`<p class="center">${promptOf(q)}</p>`;
     if(q.cfg.staff)h+=`<div class="staff cardn">${staffSVG(q.n)}</div>`;
@@ -1265,36 +1426,45 @@ function draw(){
     const r=D.res,n=q.n;
     h=`<div class="center"><div class="big ${r.ok?'pass':'fail'}">${r.ok?'Đúng':'Chưa đúng'}</div></div>
     <div class="scroll"><table class="tb"><tr><th></th><th>Đáp án</th><th>Bạn gõ</th></tr><tr><td>${r.ok?'<span class="pass">✓</span>':'<span class="fail">✗</span>'}</td><td>${n.name}, dây ${n.s}, ngăn ${n.f}</td><td>${esc(D.vals.filter(x=>x).join(' ')||'(trống)')}</td></tr></table></div>
-    <div class="staff cardn">${staffSVG(n,n.name,r.ok?'var(--ok)':'var(--bad)')}</div><div class="staff cardn">${neckSVG(n)}</div>
-    <div class="center" style="margin-top:8px"><button class="btn pri" data-act="hagain">Câu tiếp <span class="kbd">Enter</span></button> <button class="btn" data-act="hstop">Dừng</button></div>`;
+    <div class="staff cardn">${staffSVG(n,n.name,r.ok?'var(--ok)':'var(--bad)')}</div><div class="staff cardn">${neckSVG(n)}</div>${fbExtra(n,r.ok)}
+    <div class="center" style="margin-top:8px"><button class="btn pri" data-act="${O.P}again">Câu tiếp <span class="kbd">Enter</span></button> <button class="btn" data-act="${O.P}stop">Dừng</button></div>`;
   }
   el.innerHTML=h;
   const f=$('#hIn0');if(f)f.focus();
 }
 function mount(){
-  V.innerHTML=`<section class="card"><h2>Ngăn 5 và 7</h2><p>Thuộc các nốt ở thế tay V và VII trên cả 6 dây. Cấp đầu cho sẵn dây và ngăn, sau bỏ dần gợi ý.</p><div id="hHead"></div><div id="hBody"></div></section>`;
+  V.innerHTML=`<section class="card"><h2>${O.label}</h2><p>${O.intro}</p><div id="hHead"></div><div id="hBody"></div></section>`;
   stopT();D.st='idle';D.q=null;D.rc=false;
   drawHead();draw();
   A.cleanup=()=>{stopT();D.st='idle'};
-  A.onKey=e=>{if(e.key==='Enter'&&D.st==='fb'){e.preventDefault();ACT.hagain()}};
+  A.onKey=e=>{if(e.key==='Enter'&&D.st==='fb'){e.preventDefault();ACT[O.P+'again']()}};
 }
-ACT.hstart=()=>next();
-ACT.hsubmit=()=>{if(D.st==='ask')submit()};
-ACT.hagain=()=>{if(D.st==='fb')next()};
-ACT.hstop=()=>{stopT();D.st='idle';drawHead();draw()};
-ACT.hfocus1=()=>{const e=$('#hIn1');if(e)e.focus()};
-ACT.hfocus2=()=>{const e=$('#hIn2');if(e)e.focus()};
-ACT.hreset=()=>{
+ACT[O.P+'start']=()=>next();
+ACT[O.P+'submit']=()=>{if(D.st==='ask')submit()};
+ACT[O.P+'again']=()=>{if(D.st==='fb')next()};
+ACT[O.P+'stop']=()=>{stopT();D.st='idle';drawHead();draw()};
+ACT[O.P+'focus1']=()=>{const e=$('#hIn1');if(e)e.focus()};
+ACT[O.P+'focus2']=()=>{const e=$('#hIn2');if(e)e.focus()};
+ACT[O.P+'reset']=()=>{
   if(!D.rc){D.rc=true;drawHead();return}
   D.rc=false;stopT();
-  const s=S();s.high57={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};
-  Object.keys(s.drDay||{}).forEach(k=>{if(k.split('|')[1]==='high57')delete s.drDay[k]});
-  last=null;A.save();D.st='idle';D.q=null;drawHead();draw();
+  const s=S();s[O.id]={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};
+  Object.keys(s.drDay||{}).forEach(k=>{if(k.split('|')[1]===O.id)delete s.drDay[k]});
+  last=null;A.srs.reset(O.id);A.save();D.st='idle';D.q=null;drawHead();draw();
 };
 
-A.high57={LV,MAXL,st,NOTES,D,gen,evalQ};
+A[O.id]={LV,MAXL,st,NOTES,D,gen,evalQ,srsInfo,title:O.label};
 const i=A.views.findIndex(v=>v[0]==='theo-bai');
-A.views.splice(i<0?1:i+1,0,['ngan-5-7','Ngăn 5 và 7',mount]);
+A.views.splice(i<0?1:i+1,0,[O.view,O.label,mount]);
+}
+make({id:'high57',P:'h',view:'ngan-5-7',label:'Ngăn 5 và 7',frets:[5,7],lo:5,xT:0,nat:false,pt:'5 hay 7',pt2:'5 hoặc 7',tbl:'ngăn 5 và ngăn 7',
+ intro:'Thuộc các nốt ở thế tay V và VII trên cả 6 dây. Cấp đầu cho sẵn dây và ngăn, sau bỏ dần gợi ý.',
+ idle:'Màn hình hiện một nốt ở ngăn 5 hoặc ngăn 7 trên một dây.',
+ tip:'Mẹo nhớ: ngăn 5 của dây nào cũng bằng tên dây buông của dây mỏng hơn liền kề (trừ dây 1 và dây 3). Ngăn 7 bằng ngăn 5 cùng dây, lên một cung (La thành Si, Mi thành Fa♯, Đô thành Rê, Sol thành La, Rê thành Mi).'});
+make({id:'high123',P:'g',view:'ngan-1-3',label:'Ngăn 1, 2, 3',frets:[1,2,3],lo:1,xT:3,nat:true,pt:'1, 2 hay 3',pt2:'1, 2 hoặc 3',tbl:'ngăn 1, 2 và 3',
+ intro:'Học thuộc tên nốt ở ba ngăn đầu tiên, gần đầu đàn nhất. Cấp đầu cho sẵn dây và ngăn, sau bỏ dần gợi ý. Thời gian mỗi câu dài hơn để bạn kịp suy nghĩ.',
+ idle:'Màn hình hiện một nốt ở ngăn 1, 2 hoặc 3 trên một dây. Chỉ hỏi các nốt tự nhiên và Fa♯, chưa hỏi các nốt có dấu thăng khác.',
+ tip:'Mẹo nhớ: mỗi ngăn lên là cao thêm nửa cung. Từ Mi lên Fa chỉ nửa cung, từ Si lên Đô cũng vậy, nên giữa hai cặp nốt này không có nốt ♯. Ví dụ dây 1 buông là Mi, ngăn 1 là Fa, ngăn 3 là Sol.'});
 })(App);
 </script>
 <script>'use strict';
@@ -1318,6 +1488,17 @@ const key=n=>n.s+'-'+n.f;
 const R=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 
 /* show: 'name' = chỉ chữ, 'staff' = khuông; str: cho sẵn dây hay không */
+/* Chế độ Bắt đầu: dây buông và ngăn 1 đến 3 */
+const LVE=[
+ {pool:[0],show:'name',str:1,T:14,d:'Chỉ dây buông (ngăn 0, không bấm). Cho tên nốt và dây: bấm vào ô trước thanh kim loại đầu tiên'},
+ {pool:[1],show:'name',str:1,T:14,d:'Chỉ ngăn 1 (ngăn đầu tiên, gần đầu đàn nhất). Cho tên nốt và dây'},
+ {pool:[2],show:'name',str:1,T:14,d:'Chỉ ngăn 2. Cho tên nốt và dây'},
+ {pool:[3],show:'name',str:1,T:14,d:'Chỉ ngăn 3. Cho tên nốt và dây'},
+ {pool:[0,1,2,3],show:'name',str:1,T:12,d:'Trộn dây buông và ngăn 1 đến 3. Cho tên nốt và dây'},
+ {pool:[0,1,2,3],show:'staff',str:1,T:12,d:'Dây buông và ngăn 1 đến 3. Cho nốt trên khuông và dây'},
+ {pool:[0,1,2,3],show:'staff',str:0,T:12,d:'Dây buông và ngăn 1 đến 3. Chỉ cho nốt trên khuông, không cho dây'}];
+const MAXE=LVE.length;
+/* Chế độ Nâng cao: ngăn 5, 7 rồi cả cần đàn */
 const LV=[
  {pool:[5],show:'name',str:1,T:12,d:'Chỉ ngăn 5. Cho tên nốt và dây: bấm đúng chỗ trên đàn'},
  {pool:[7],show:'name',str:1,T:12,d:'Chỉ ngăn 7. Cho tên nốt và dây: bấm đúng chỗ trên đàn'},
@@ -1333,8 +1514,13 @@ const MAXL=LV.length;
 
 function st(){
   const s=S();
-  return s.neck||(s.neck={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}});
+  if(!s.neck)s.neck={v:3,lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};
+  if(s.neck.v===2){s.neck.v=3;s.neck.lvl=Math.max(1,s.neck.lvl-7)}   /* bản cũ từng gộp 7 cấp dễ vào đầu bảng, nay tách thành chế độ Bắt đầu */
+  if(!s.neck.v)s.neck.v=3;
+  return s.neck;
 }
+function stE(){const s=S();return s.neckB||(s.neckB={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}})}
+const nfOf=c=>c&&c.pool&&Math.max(...c.pool)<=3?5:12;
 let last=null;
 function wpick(items){
   const t=st(),w=x=>1+Math.min(t.miss[key(x)]||0,4);
@@ -1344,14 +1530,15 @@ function wpick(items){
 }
 function accepted(cfg,n){
   return ALL.filter(x=>{
+    if(x.f>nfOf(cfg))return false;
     if(cfg.str&&x.s!==n.s)return false;
     return cfg.show==='staff'?x.midi===n.midi:x.pc===n.pc;
   });
 }
-function gen(L){
-  let cfg=LV[L-1],T=cfg.T;
+function gen(L,easy){
+  let cfg=(easy?LVE:LV)[L-1],T=cfg.T;
   if(cfg.mix){cfg=LV[6+rnd(3)];T=Math.max(4,Math.round(cfg.T*.7))}
-  const n=wpick(ALL.filter(x=>cfg.pool.includes(x.f)&&key(x)!==last));last=key(n);
+  const n=A.srs.pick('neck',ALL.filter(x=>cfg.pool.includes(x.f)),key,last);last=key(n);
   return{cfg,n,T,acc:accepted(cfg,n)};
 }
 function promptOf(q){
@@ -1415,7 +1602,7 @@ function boardSVG(o){
     const x1=f===0?34:NUT+pos(f-1),x2=f===0?NUT-3:NUT+pos(f);
     g+=`<rect class="nbc" data-act="nclick" data-s="${s}" data-f="${f}" x="${x1}" y="${ys(s)-GAP/2}" width="${x2-x1}" height="${GAP}" fill="transparent"/>`;
   }
-  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cần đàn nhìn từ người chơi: dây 1 ở trên, dây 6 ở dưới, ngăn 5 và 7 được tô màu" style="display:block;width:100%;min-width:${Math.round(W*(window.innerWidth<600?.64:.84))}px;height:auto">${g}</svg></div>`;
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cần đàn nhìn từ người chơi: dây 1 ở trên, dây 6 ở dưới, ngăn 5 và 7 được tô màu" style="display:block;width:100%;max-width:900px;margin:0 auto;min-width:${Math.round(W*(window.innerWidth<600?.64:.84))}px;height:auto">${g}</svg></div>`;
 }
 
 /* ---------- chế độ theo bài: bấm các nốt của một ô nhịp trong bài đang tập ---------- */
@@ -1455,8 +1642,9 @@ function genP(p,L){
 
 /* ---------- vòng chơi ---------- */
 const D={mode:'free',st:'idle',q:null,res:null,tm:null,tEnd:0,limit:0,up:false,rc:false,click:null};
-const isP=()=>D.mode!=='free';
-const cur=()=>isP()?{t:stp(D.mode),LV:LVP,MAXL:MAXP}:{t:st(),LV,MAXL};
+const isE=()=>D.mode==='easy';
+const isP=()=>D.mode!=='free'&&D.mode!=='easy';
+const cur=()=>isP()?{t:stp(D.mode),LV:LVP,MAXL:MAXP}:isE()?{t:stE(),LV:LVE,MAXL:MAXE}:{t:st(),LV,MAXL};
 function stopT(){clearInterval(D.tm);D.tm=null}
 function startT(sec,cb){
   stopT();D.limit=sec;D.tEnd=performance.now()+sec*1000;
@@ -1467,19 +1655,19 @@ function startT(sec,cb){
     if(left<=0){stopT();cb(null)}
   },100);
 }
-function record(q,ok){
+function record(q,ok,rt){
   const t=cur().t,MX=cur().MAXL;let up=false;
   const dd=S().drDay||(S().drDay={}),k=today()+'|neck',d=dd[k]||(dd[k]={n:0,ok:0});
   t.n++;d.n++;
-  const kk=q.kind==='piece'?q.bar.n:key(q.n);t.miss[kk]=Math.max(0,(t.miss[kk]||0)+(ok?-1:1));
+  const kk=q.kind==='piece'?q.bar.n:key(q.n);t.miss[kk]=Math.max(0,(t.miss[kk]||0)+(ok?-1:1));if(q.kind!=='piece'){const slow=ok&&rt!=null&&rt>Math.max(4,.6*q.T);D.slow=slow;D.rt=rt;A.srs.mark('neck',kk,ok,slow);if(rt!=null)A.srs.rtPush('neck',rt)}
   if(ok){t.ok++;d.ok++;t.streak++;if(t.streak>t.best)t.best=t.streak;if(t.streak>=10&&t.lvl<MX){t.lvl++;t.streak=0;up=true}}
   else t.streak=0;
   A.save();return up;
 }
 function next(){
-  D.q=isP()?genP(pieceOf(D.mode),stp(D.mode).lvl):gen(st().lvl);
+  D.q=isP()?genP(pieceOf(D.mode),stp(D.mode).lvl):gen((isE()?stE():st()).lvl,isE());
   D.res=null;D.click=null;D.up=false;D.st='ask';D.rc=false;
-  startT(D.q.T,answer);drawHead();draw();
+  D.t0=performance.now();startT(D.q.T,answer);drawHead();draw();
 }
 function finishP(){
   const q=D.q;stopT();
@@ -1498,18 +1686,30 @@ function answer(c){
   }
   stopT();
   const ok=!!c&&q.acc.some(x=>x.s===c.s&&x.f===c.f);
-  D.click=c;D.res={ok};D.up=record(q,ok);D.st='fb';drawHead();draw();
+  D.click=c;D.res={ok};D.up=record(q,ok,c?(performance.now()-D.t0)/1000:null);D.st='fb';drawHead();draw();
 }
 
+function srsInfo(easy){const c=(easy?LVE:LV)[(easy?stE():st()).lvl-1];return A.srs.info('neck',c.pool?ALL.filter(x=>c.pool.includes(x.f)):ALL,key)}
 function drawHead(){
   const el=$('#nHead');if(!el)return;
   const {t,LV:L,MAXL:MX}=cur();
-  const chips=[['free','Tự do']].concat(PCS().map(p=>[p.id,p.title]));
-  el.innerHTML=`<div class="seg" style="margin-bottom:8px">${chips.map(c=>`<button class="chip ${c[0]===D.mode?'on':''}" data-act="nmode" data-v="${c[0]}">${c[0]==='free'?'Nốt tự do':'Theo bài: '+esc(c[1])}</button>`).join('')}</div>
+  const chips=(A.prof()==='old'?[['free','Nâng cao']]:[['easy','Bắt đầu']]).concat(PCS().map(p=>[p.id,p.title]));
+  el.innerHTML=`${A.session?A.session.banner('neck'):''}<div class="seg" style="margin-bottom:8px">${chips.map(c=>`<button class="chip ${c[0]===D.mode?'on':''}" data-act="nmode" data-v="${c[0]}">${c[0]==='free'?'Tự do: ngăn 5, 7 rồi cả cần đàn':c[0]==='easy'?'Bắt đầu: dây buông và ngăn 1 đến 3':'Theo bài: '+esc(c[1])}</button>`).join('')}</div>
   <div class="stat"><div><b>${t.lvl}/${MX}</b>cấp</div><div><b>${t.streak}/10</b>chuỗi đúng</div><div><b>${t.ok}/${t.n}</b>câu đúng</div><div><b>${t.best}</b>chuỗi dài nhất</div></div>
   <div class="bar"><i style="width:${Math.min(100,t.streak*10)}%"></i></div>
+  ${isP()?'':`<p class="small">${A.srs.text(srsInfo(isE()))}</p><p class="small mut">${A.srs.rtText('neck')}</p>`}
   <p class="small mut">Cấp ${t.lvl}: ${L[t.lvl-1].d}. Đúng 10 câu liên tiếp thì lên cấp. Độ khó và thời gian do app quyết định.</p>
   <div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn sm no" data-act="nreset">${D.rc?'Bấm lần nữa: xóa hết dữ liệu phần này':'Làm lại từ đầu (xóa dữ liệu phần này)'}</button></div>`;
+}
+function firstPosTable(){
+  const rows=[1,2,3,4,5,6].map(s=>`<tr><td>${s}</td>${[0,1,2,3].map(f=>{const midi=M.OPEN[s]+f;return `<td>${PCN[midi%12]}</td>`}).join('')}</tr>`).join('');
+  return `<h3 style="margin-top:14px">Nốt ở dây buông và ngăn 1 đến 3</h3><div class="scroll"><table class="tb"><tr><th>Dây</th><th>Buông (0)</th><th>Ngăn 1</th><th>Ngăn 2</th><th>Ngăn 3</th></tr>${rows}</table></div><p class="small mut">Nốt có ♯ (nửa cung lên) chưa được hỏi trong các cấp đầu, trừ Fa♯.</p>`;
+}
+function fbExtra(q,ok){
+  let h='';
+  if(D.rt!=null)h+=`<p class="center small">Thời gian: <b>${D.rt.toFixed(1).replace('.',',')} giây</b>${D.slow?'. Đúng nhưng hơi chậm, nốt này sẽ được ôn lại sớm':''}</p>`;
+  if(!ok){const L=[A.hint.pos(q.n.s,q.n.f)];if(q.cfg.show==='staff')L.push(A.hint.staff(q.n.d,q.n.alt));h+=A.hint.box(L)}
+  return h;
 }
 function posText(n){return `dây ${n.s}, ${n.f===0?'buông':'ngăn '+n.f}`}
 const fp=x=>`dây ${x.s} ${x.f===0?'buông':'ngăn '+x.f}`;
@@ -1539,13 +1739,14 @@ function draw(){
   const el=$('#nBody');if(!el)return;const q=D.q;let h='';
   if(D.st==='idle'){
     const pc=isP()?pieceOf(D.mode):null;
-    h=`<div class="center"><p>${pc?`Màn hình hiện một ô nhịp của <b>${esc(pc.title)}</b> với nốt đang hỏi được tô màu. Bạn bấm vào đúng chỗ trên đàn, không cần gõ chữ. Cấp đầu chỉ một nốt và cho sẵn dây, về sau phải bấm liền một chuỗi nốt và bỏ dần gợi ý. Dây và ngăn trong bài lấy theo cách bấm ghi trong bản nhạc, còn từ cấp 3 chỗ nào có đúng nốt đó cũng được tính.`:`Cần đàn vẽ đúng như bạn nhìn xuống đàn khi đang ôm đàn: đầu đàn bên trái, <b>dây 1 (dây mỏng) ở trên</b>, <b>dây 6 (dây dày) ở dưới</b>. Ngăn <b>5</b> và <b>7</b> được tô màu và đánh số to. Đề cho tên nốt hoặc nốt trên khuông, bạn bấm chuột (hoặc chạm) vào đúng chỗ trên đàn. Cột ngoài cùng bên trái là dây buông (ngăn 0).`}</p><button class="btn pri" data-act="nstart">Bắt đầu</button></div>${boardSVG({nf:pc?maxFret(pc):12})}
-    <p class="small mut">Ngăn 5 của dây nào cũng bằng tên dây buông của dây mỏng hơn liền kề (trừ dây 1 và dây 3). Ngăn 7 bằng ngăn 5 cùng dây, lên một cung.</p>`;
+    h=`<div class="center"><p>${pc?`Màn hình hiện một ô nhịp của <b>${esc(pc.title)}</b> với nốt đang hỏi được tô màu. Bạn bấm vào đúng chỗ trên đàn, không cần gõ chữ. Cấp đầu chỉ một nốt và cho sẵn dây, về sau phải bấm liền một chuỗi nốt và bỏ dần gợi ý. Dây và ngăn trong bài lấy theo cách bấm ghi trong bản nhạc, còn từ cấp 3 chỗ nào có đúng nốt đó cũng được tính.`:`Cần đàn vẽ đúng như bạn nhìn xuống đàn khi đang ôm đàn: đầu đàn bên trái, <b>dây 1 (dây mỏng) ở trên</b>, <b>dây 6 (dây dày) ở dưới</b>. Ngăn <b>5</b> và <b>7</b> được tô màu và đánh số to. Đề cho tên nốt hoặc nốt trên khuông, bạn bấm chuột (hoặc chạm) vào đúng chỗ trên đàn. Cột ngoài cùng bên trái là dây buông (ngăn 0).`}</p><button class="btn pri" data-act="nstart">Bắt đầu</button></div>${boardSVG({nf:pc?maxFret(pc):nfOf((isE()?LVE:LV)[(isE()?stE():st()).lvl-1])})}
+${pc?'':isE()?firstPosTable():''}
+        <p class="small mut">Ngăn 5 của dây nào cũng bằng tên dây buông của dây mỏng hơn liền kề (trừ dây 1 và dây 3). Ngăn 7 bằng ngăn 5 cùng dây, lên một cung.</p>`;
   }else if(isP()){h=drawP()}
   else if(D.st==='ask'){
     h=`<p class="center">${promptOf(q)}</p>`;
     if(q.cfg.show==='staff')h+=`<div class="staff cardn">${staffSVG(q.n)}</div>`;
-    h+=`<div class="bar" style="margin:6px 0"><i id="nBar" style="width:100%"></i></div><div class="small mut center" id="nSec"></div>${boardSVG({click:1,hiStr:q.cfg.str?q.n.s:0})}`;
+    h+=`<div class="bar" style="margin:6px 0"><i id="nBar" style="width:100%"></i></div><div class="small mut center" id="nSec"></div>${boardSVG({click:1,nf:nfOf(q.cfg),hiStr:q.cfg.str?q.n.s:0})}`;
   }else{
     const ok=D.res.ok,c=D.click;
     const marks=q.acc.map(x=>({s:x.s,f:x.f,fill:'var(--ok,#2a8a4a)',ring:1,dash:ok?'':'4 3'}));
@@ -1553,15 +1754,18 @@ function draw(){
     const list=q.acc.length>1?q.acc.map(fp).join('; '):posText(q.n);
     h=`<div class="center"><div class="big ${ok?'pass':'fail'}">${ok?'Đúng':(c?'Chưa đúng':'Hết giờ')}</div>
     <p>Nốt <b>${q.n.name}</b>${q.acc.length>1?': các chỗ đúng là '+list:': '+posText(q.n)}${c&&!ok?`. Bạn bấm dây ${c.s}, ${c.f===0?'buông':'ngăn '+c.f}`:''}</p></div>
-    <div class="staff cardn">${staffSVG(q.n,q.n.name,ok?'var(--ok)':'var(--bad)')}</div>${boardSVG({marks,hiStr:q.cfg.str?q.n.s:0})}
+    ${fbExtra(q,ok)}
+    <div class="staff cardn">${staffSVG(q.n,q.n.name,ok?'var(--ok)':'var(--bad)')}</div>${boardSVG({marks,nf:nfOf(q.cfg),hiStr:q.cfg.str?q.n.s:0})}
     <div class="center" style="margin-top:8px"><button class="btn pri" data-act="nagain">Câu tiếp <span class="kbd">Enter</span></button> <button class="btn" data-act="nstop">Dừng</button></div>`;
   }
   el.innerHTML=h;
 }
 function mount(){
-  V.innerHTML=`<section class="card"><h2>Bấm trên cần đàn</h2><p>Nhìn cần đàn như lúc đang chơi, có đánh dấu ngăn 5 và ngăn 7. Đề cho tên nốt, khuông hoặc ô nhịp trong bài đang tập, bạn bấm đúng chỗ trên đàn thay vì gõ đáp án.</p><div id="nHead"></div><div id="nBody"></div></section>`;
+  V.innerHTML=`<section class="card"><h2>Bấm trên cần đàn</h2><p>Nhìn cần đàn như lúc đang chơi. Bắt đầu từ dây buông và ngăn 1 đến 3, về sau có thêm ngăn 5 và 7 được đánh dấu. Đề cho tên nốt, khuông hoặc ô nhịp trong bài đang tập, bạn bấm đúng chỗ trên đàn thay vì gõ đáp án.</p><div id="nHead"></div><div id="nBody"></div></section>`;
   stopT();D.st='idle';D.q=null;D.rc=false;
-  if(isP()&&!pieceOf(D.mode))D.mode='free';
+  if(!D.init){D.init=1;D.mode=A.prof()==='old'?'free':'easy'}
+  if(A.prof()==='old'&&isE())D.mode='free';if(A.prof()!=='old'&&D.mode==='free')D.mode='easy';
+  if(isP()&&!pieceOf(D.mode))D.mode=A.prof()==='old'?'free':'easy';
   drawHead();draw();
   A.cleanup=()=>{stopT();D.st='idle'};
   A.onKey=e=>{if(e.key==='Enter'&&D.st==='fb'){e.preventDefault();ACT.nagain()}};
@@ -1576,13 +1780,127 @@ ACT.nreset=()=>{
   D.rc=false;stopT();
   const s=S();
   if(isP()){(s.neckPiece||(s.neckPiece={}))[D.mode]={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}}}
-  else{s.neck={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};last=null}
+  else if(isE()){s.neckB={lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};last=null;const sr=(s.srs||{}).neck;if(sr)Object.keys(sr).forEach(k=>{if(+k.split('-')[1]<=3)delete sr[k]})}
+  else{s.neck={v:3,lvl:1,streak:0,best:0,n:0,ok:0,miss:{}};last=null;A.srs.reset('neck')}
   D.st='idle';D.q=null;A.save();drawHead();draw();
 };
 
-A.neck={LV,MAXL,st,ALL,D,gen,stp,LVP,MAXP,pieces:PCS};
+A.neck={LV,MAXL,st,stE,LVE,MAXE,ALL,D,gen,stp,LVP,MAXP,pieces:PCS,srsInfo};
 const i=A.views.findIndex(v=>v[0]==='ngan-5-7');
 A.views.splice(i<0?2:i+1,0,['bam-can-dan','Bấm trên cần đàn',mount]);
+})(App);
+</script>
+<script>'use strict';
+/* Trang "Bắt đầu": hướng dẫn cho người mới, từ ngữ dễ hiểu, và gợi ý hôm nay nên tập gì */
+(function(A){
+const {ACT,V,esc,today}=A;
+const S=()=>A.S;
+function todayStats(){
+  const d=(S().drDay||{}),t=today();let n=0,ok=0;
+  Object.keys(d).forEach(k=>{if(k.split('|')[0]===t){n+=d[k].n;ok+=d[k].ok}});
+  return{n,ok};
+}
+function streakDays(){
+  const d=(S().drDay||{}),days=new Set(Object.keys(d).filter(k=>d[k].n>0).map(k=>k.split('|')[0]));
+  let c=0;const x=new Date();
+  if(!days.has(A.fmt(x)))x.setDate(x.getDate()-1);
+  while(days.has(A.fmt(x))){c++;x.setDate(x.getDate()-1)}
+  return c;
+}
+/* ---------- Tập hôm nay: khoảng 10 phút, app tự chọn và trộn bài ---------- */
+const count=sec=>{const d=S().drDay||{},x=d[today()+'|'+sec];return x?x.n:0};
+const SES={
+  get(){const s=S().session;return s&&s.date===today()?s:null},
+  build(){
+    const pcs=A.neck.pieces(),pc=pcs.length?pcs[Math.floor(Date.now()/86400000)%pcs.length]:null;
+    const steps=[{sec:'high123',view:'ngan-1-3',n:10,label:'Ngăn 1, 2, 3'},
+      {sec:'neck',view:'bam-can-dan',mode:'easy',n:12,label:'Bấm trên cần đàn: dây buông và ngăn 1 đến 3'}];
+    if(pc)steps.push({sec:'neck',view:'bam-can-dan',mode:pc.id,n:8,label:'Bấm theo bài: '+pc.title});
+    steps[0].base=count(steps[0].sec);
+    return{date:today(),idx:0,steps,done:false};
+  },
+  prog(s){const st=s.steps[s.idx];return Math.min(st.n,Math.max(0,count(st.sec)-st.base))},
+  banner(sec){
+    const s=SES.get();if(!s)return '';
+    if(s.done)return `<div class="cardn" style="padding:8px 12px;margin-bottom:8px"><b>Tập hôm nay: đã xong.</b> Bạn có thể tiếp tục tập thêm hoặc nghỉ.</div>`;
+    const st=s.steps[s.idx];if(st.sec!==sec)return '';
+    const p=SES.prog(s),last=s.idx===s.steps.length-1;
+    return `<div class="cardn" style="padding:8px 12px;margin-bottom:8px;border-left:4px solid var(--acc,#1a6b5a)"><b>Tập hôm nay · bước ${s.idx+1}/${s.steps.length}:</b> ${esc(st.label)} · <b>${p}/${st.n}</b> câu
+      ${p>=st.n?`<button class="btn sm pri" data-act="sesnext" style="margin-left:8px">${last?'Hoàn thành hôm nay':'Sang bước tiếp theo'}</button>`:''}
+      <button class="btn sm" data-act="sesend" style="margin-left:6px">Thoát</button></div>`;
+  }
+};
+A.session=SES;
+function openStep(){
+  const s=SES.get();if(!s)return;
+  const st=s.steps[s.idx];
+  if(st.mode&&A.neck&&st.sec==='neck'){A.neck.D.init=1;A.neck.D.mode=st.mode;A.neck.D.st='idle';A.neck.D.q=null}
+  A.go(st.view);
+}
+ACT.stoday=()=>{
+  let s=SES.get();
+  if(!s||s.done){s=SES.build();S().session=s;A.save()}
+  openStep();
+};
+ACT.sesnext=()=>{
+  const s=SES.get();if(!s)return;
+  if(s.idx>=s.steps.length-1){s.done=true;A.save();A.go('bat-dau');return}
+  s.idx++;s.steps[s.idx].base=count(s.steps[s.idx].sec);A.save();openStep();
+};
+ACT.sesend=()=>{delete S().session;A.save();A.go('bat-dau')};
+function todayCard(due){
+  const s=SES.get();
+  if(s&&s.done)return `<section class="card"><h3 style="margin-top:0">Tập hôm nay</h3><p>Bạn đã hoàn thành buổi tập hôm nay. Hẹn bạn ngày mai!</p><button class="btn" data-act="stoday">Tập thêm một buổi nữa</button></section>`;
+  const plan=s?s.steps:SES.build().steps;
+  const cur=s?s.idx:-1;
+  return `<section class="card" style="border-left:4px solid var(--acc,#1a6b5a)"><h3 style="margin-top:0">Tập hôm nay (khoảng 10 phút)</h3>
+    <p>${due>0?`Có <b>${due}</b> nốt đến hạn ôn, sẽ được hỏi trước. `:''}App tự chọn và trộn bài cho bạn, không cần nghĩ nên tập gì.</p>
+    <ol style="margin:6px 0 10px 18px">${plan.map((p,i)=>`<li${i===cur?' style="font-weight:700"':''}>${esc(p.label)} · ${p.n} câu${s&&i<cur?' ✓':''}</li>`).join('')}</ol>
+    <button class="btn pri" data-act="stoday">${s?'Tiếp tục buổi tập':'Bắt đầu tập hôm nay'}</button></section>`;
+}
+function step(n,title,text,go,btn,extra){
+  return `<div class="cardn" style="padding:12px 14px;margin:8px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+    <div style="flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc,#1a6b5a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">${n}</div>
+    <div style="flex:1 1 240px"><b>${title}</b><p style="margin:4px 0">${text}</p>${extra||''}</div>
+    <div><button class="btn pri" data-act="go" data-v="${go}">${btn}</button></div></div>`;
+}
+function view(){
+  const h57=A.high123?A.high123.srsInfo():null,nk=A.neck?A.neck.srsInfo(true):null,nk2=A.neck?A.neck.srsInfo(false):null;
+  const ts=todayStats(),sd=streakDays();
+  const due=(h57?h57.due:0)+(nk?nk.due:0);
+  const rec=due>0?`Hôm nay có <b>${due}</b> nốt đến hạn ôn lại. Bắt đầu với phần dưới đây là hiệu quả nhất.`:`Chưa có nốt nào đến hạn ôn. Bạn có thể học nốt mới hoặc tập theo bài.`;
+  V.innerHTML=`
+  <section class="card"><h2>Bắt đầu từ đây</h2>
+    <p>App giúp bạn <b>đọc nốt nhạc nhanh hơn</b> và <b>nhớ chỗ bấm trên cần đàn</b> khi chơi guitar cổ điển. Mỗi lần tập chỉ cần <b>5 đến 10 phút</b>. Tập ít nhưng đều mỗi ngày tốt hơn tập dồn một buổi.</p>
+    <div class="stat"><div><b>${sd}</b>ngày liên tiếp có tập</div><div><b>${ts.ok}/${ts.n}</b>câu đúng hôm nay</div><div><b>${due}</b>nốt cần ôn</div></div>
+    <p class="small mut" style="margin-top:8px">${rec}</p>
+  </section>
+  ${todayCard(due)}
+  <section class="card"><h3 style="margin-top:0">Lộ trình gợi ý cho người mới</h3>
+    <p class="small mut">Làm lần lượt từ bước 1. Mỗi phần đều có cấp độ, đúng 10 câu liên tiếp thì app tự lên cấp. Không cần nhớ gì trước.</p>
+    ${step(1,'Ngăn 1, 2, 3: học tên nốt',`Bắt đầu từ chỗ dễ nhất: sáu dây và ba ngăn đầu tiên, gần đầu đàn. Đề cho dây và ngăn, bạn gõ tên nốt. Có sẵn bảng nốt để xem. ${h57?`<span class="small mut">${A.srs.text(h57)}</span>`:''}`,'ngan-1-3','Mở phần Ngăn 1, 2, 3')}
+    ${step(2,'Bấm trên cần đàn',`Đề cho tên nốt và dây, bạn chạm vào đúng chỗ trên hình cần đàn, nhìn như lúc đang chơi. ${nk?`<span class="small mut">${A.srs.text(nk)}</span>`:''}`,'bam-can-dan','Mở phần Bấm trên cần đàn')}
+    ${step(3,'Gọi tên nốt trên khuông nhạc','Thẻ nốt hiện từng nốt, bạn gõ tên (Đô, Rê, Mi...). Cấp đầu rất ít nốt, tăng dần. Làm vài phút mỗi ngày để đọc nốt nhanh hơn.','nhan-not','Mở phần Nhận nốt')}
+    ${step(4,'Luyện ngay trong bài đang tập','Chọn một trong ba bài (Mùa chim én bay, Recuerdos de la Alhambra, I Miss You) và luyện từng ô nhịp, từ một nốt đến cả ô.','theo-bai','Mở phần Theo bài')}
+    ${step(5,'Nhìn trước một ô nhịp','Xem bản nhạc rồi che đi, giúp mắt đi trước tay. Làm khi bạn đã quen các bước trên.','nhin-truoc','Mở phần Nhìn trước')}
+  </section>
+  <section class="card"><h3 style="margin-top:0">Từ ngữ trong app</h3>
+    <div class="scroll"><table class="tb"><tr><th>Từ</th><th>Nghĩa</th></tr>
+    <tr><td>Dây 1 đến dây 6</td><td>Dây 1 là dây mỏng nhất (cao nhất), dây 6 là dây dày nhất (thấp nhất). Trên hình cần đàn, dây 1 ở trên cùng.</td></tr>
+    <tr><td>Ngăn</td><td>Ô giữa hai thanh kim loại trên cần đàn (còn gọi là phím). Ngăn 0 là dây buông, không bấm.</td></tr>
+    <tr><td>Nốt đơn, hợp âm</td><td>Nốt đơn là một nốt. Hợp âm là nhiều nốt đánh cùng lúc, trên khuông nằm chồng lên nhau.</td></tr>
+    <tr><td>Dòng kẻ phụ</td><td>Gạch ngắn thêm phía trên hoặc dưới khuông cho nốt quá cao hoặc quá thấp.</td></tr>
+    <tr><td>Ô nhịp</td><td>Một đoạn nhạc giữa hai vạch đứng.</td></tr>
+    <tr><td>Chuỗi đúng</td><td>Số câu đúng liên tiếp. Đủ 10 thì lên cấp, sai một câu thì đếm lại từ 0.</td></tr>
+    </table></div>
+  </section>
+  <section class="card"><h3 style="margin-top:0">Ôn giãn cách là gì?</h3>
+    <p>Não nhớ lâu nhất khi bạn <b>ôn lại đúng lúc sắp quên</b>. Vì vậy app không hỏi ngẫu nhiên: nốt bạn trả lời đúng sẽ được hỏi lại sau 10 phút, rồi 1 ngày, 3 ngày, 7 ngày, 16 ngày. Nốt bạn trả lời sai sẽ quay lại sau khoảng 1 phút. Nốt nào "đến hạn" được hỏi trước, rồi mới đến nốt mới.</p>
+    <p class="small mut">Hiện ôn giãn cách đang áp dụng cho phần Ngăn 1, 2, 3 và phần Bấm trên cần đàn. Dữ liệu lưu trên máy này và được đồng bộ khi bạn đăng nhập.</p>
+  </section>`;
+}
+ACT.go=ACT.go||(b=>A.go(b.dataset.v));
+A.views.unshift(['bat-dau','Bắt đầu',view]);
 })(App);
 </script>
 <script>'use strict';
@@ -1618,11 +1936,11 @@ function viewProgress(){
   const dl=Object.keys(days).sort().slice(-7).reverse();
   let h=`<section class="card"><h2>Tiến độ</h2><div class="stat"><div><b>${dr.P('notes').lvl}/${dr.SEC.notes.max}</b>cấp đọc nốt</div><div><b>${dr.P('look').lvl}/${dr.SEC.look.max}</b>cấp nhìn trước</div><div><b>${best}</b>nốt/phút tốt nhất</div></div>
   <p class="small mut">Cấp tăng khi bạn gõ đúng 10 câu liên tiếp. Độ khó và thời gian do app quyết định.</p></section>`;
-  h+=`<section class="card"><h3 style="margin-top:0">Chi tiết từng phần</h3><div class="scroll"><table class="tb"><tr><th>Phần</th><th>Cấp</th><th>Chuỗi đúng</th><th>Tổng đúng</th><th>Chuỗi dài nhất</th></tr>${secs.map(k=>{const p=dr.P(k),c=dr.SEC[k];return `<tr><td>${c.title}</td><td>${p.lvl}/${c.max}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`}).join('')}${(A.song?A.song.pieces:[]).map(pc=>{const p=A.song.st(pc.id);return `<tr><td>Theo bài: ${esc(pc.title)}</td><td>${p.lvl}/${A.song.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`}).join('')}${(()=>{if(!A.neck)return '';const p=A.neck.st();return A.neck.pieces().map(pc=>{const q=A.neck.stp(pc.id);return `<tr><td>Bấm trên đàn: ${esc(pc.title)}</td><td>${q.lvl}/${A.neck.MAXP}</td><td>${q.streak}/10</td><td>${q.ok}/${q.n}${q.n?' ('+Math.round(q.ok/q.n*100)+'%)':''}</td><td>${q.best}</td></tr>`}).join('')+`<tr><td>Bấm trên cần đàn (nốt tự do)</td><td>${p.lvl}/${A.neck.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`})()}${(()=>{if(!A.high57)return '';const p=A.high57.st();return `<tr><td>Ngăn 5 và 7</td><td>${p.lvl}/${A.high57.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`})()}</table></div></section>`;
+  h+=`<section class="card"><h3 style="margin-top:0">Chi tiết từng phần</h3><div class="scroll"><table class="tb"><tr><th>Phần</th><th>Cấp</th><th>Chuỗi đúng</th><th>Tổng đúng</th><th>Chuỗi dài nhất</th></tr>${secs.map(k=>{const p=dr.P(k),c=dr.SEC[k];return `<tr><td>${c.title}</td><td>${p.lvl}/${c.max}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`}).join('')}${(A.song?A.song.pieces:[]).map(pc=>{const p=A.song.st(pc.id);return `<tr><td>Theo bài: ${esc(pc.title)}</td><td>${p.lvl}/${A.song.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`}).join('')}${(()=>{if(!A.neck)return '';const p=A.neck.st();return A.neck.pieces().map(pc=>{const q=A.neck.stp(pc.id);return `<tr><td>Bấm trên đàn: ${esc(pc.title)}</td><td>${q.lvl}/${A.neck.MAXP}</td><td>${q.streak}/10</td><td>${q.ok}/${q.n}${q.n?' ('+Math.round(q.ok/q.n*100)+'%)':''}</td><td>${q.best}</td></tr>`}).join('')+(()=>{const e=A.neck.stE();return `<tr><td>Bấm trên cần đàn: Bắt đầu</td><td>${e.lvl}/${A.neck.MAXE}</td><td>${e.streak}/10</td><td>${e.ok}/${e.n}${e.n?' ('+Math.round(e.ok/e.n*100)+'%)':''}</td><td>${e.best}</td></tr>`})()+`<tr><td>Bấm trên cần đàn: Nâng cao</td><td>${p.lvl}/${A.neck.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`})()}${['high123','high57'].map(id=>{const H=A[id];if(!H)return '';const p=H.st();return `<tr><td>${H.title}</td><td>${p.lvl}/${H.MAXL}</td><td>${p.streak}/10</td><td>${p.ok}/${p.n}${p.n?' ('+Math.round(p.ok/p.n*100)+'%)':''}</td><td>${p.best}</td></tr>`}).join('')}</table></div></section>`;
   h+=`<section class="card"><h3 style="margin-top:0">7 ngày gần nhất</h3>${dl.length?`<div class="scroll"><table class="tb"><tr><th>Ngày</th><th>Số câu</th><th>Đúng</th></tr>${dl.map(d=>`<tr><td>${d}</td><td>${days[d].n}</td><td>${days[d].ok} (${Math.round(days[d].ok/days[d].n*100)}%)</td></tr>`).join('')}</table></div>`:'<p class="mut small">Chưa có dữ liệu.</p>'}</section>`;
   h+=`<section class="card"><h3 style="margin-top:0">Số nốt đúng trong 1 phút</h3>${chart(byDate(s.nt,r=>r.ok),{min:10,label:'Số nốt đúng mỗi phút'})}<p class="small mut">Làm bài kiểm tra ở Nhận nốt → Kiểm tra 1 phút, mỗi tuần một lần để so sánh.</p></section>`;
   h+=`<section class="card"><h2>Cài đặt</h2><div class="row" style="gap:14px"><label>Tốc độ máy đếm nhịp (phần Chẩn đoán) <input type="number" min="30" max="120" value="${s.settings.bpm}" data-chg="setbpm"></label><label class="ck" style="padding:0"><input type="checkbox" data-chg="setsound" ${s.settings.sound?'checked':''}> <span>Cho phép nghe âm của nốt</span></label></div></section>`;
-  h+=`<section class="card"><h2>Sao lưu dữ liệu</h2><p class="small mut">Dữ liệu chỉ nằm trong trình duyệt này. Hãy sao chép đoạn dưới đây và dán vào một ghi chú để giữ.</p><textarea id="bk" readonly>${esc(JSON.stringify(s))}</textarea>
+  h+=`<section class="card"><h2>Sao lưu dữ liệu</h2><p class="small mut">Nếu chưa đăng nhập, dữ liệu chỉ nằm trong trình duyệt này. Hãy sao chép đoạn dưới đây và dán vào một ghi chú để giữ.</p><textarea id="bk" readonly>${esc(JSON.stringify(s))}</textarea>
   <div class="row" style="margin-top:6px"><button class="btn sm" data-act="bkcopy">Sao chép</button><button class="btn sm" data-act="bkload">Nạp từ ô trên (dán dữ liệu cũ vào rồi bấm)</button><button class="btn sm no" data-act="reset">${RESET?'Bấm lần nữa để xóa hết':'Xóa toàn bộ dữ liệu'}</button></div><p class="small mut" id="bkMsg"></p></section>`;
   V.innerHTML=h;
 }
@@ -1657,8 +1975,8 @@ A.start();
 <script>'use strict';
 /* Đồng bộ tiến trình qua Supabase. Để trống 2 dòng dưới thì app chạy như cũ (chỉ lưu trên máy). */
 (function(){
-const SUPABASE_URL='https://jbwerntgssgsqayteqvj.supabase.co';   /* ví dụ: https://abcd.supabase.co */
-const SUPABASE_KEY='sb_publishable_BuXJwibC4PSVM8mL5vgxww_D6FHf6W9';   /* publishable (anon) key. KHÔNG dán secret / service_role key */
+const SUPABASE_URL='';   /* ví dụ: https://abcd.supabase.co */
+const SUPABASE_KEY='';   /* publishable (anon) key. KHÔNG dán secret / service_role key */
 if(!SUPABASE_URL||!SUPABASE_KEY||!window.supabase)return;
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -1675,7 +1993,7 @@ function ui(t){msg.textContent=t;btn.textContent=user?'Đăng xuất':'Đăng nh
 
 function adopt(data,keepBackup){
   if(keepBackup)try{localStorage.setItem('thitau.v1.bak',JSON.stringify(App.S))}catch(e){}
-  App.setState(data);pushed=JSON.stringify(App.S);App.render();
+  App.setState(data);pushed=JSON.stringify(App.S);if(App.neck)App.neck.D.init=0;window.dispatchEvent(new Event('hashchange'));
 }
 function done(seen){localStorage.setItem(META,JSON.stringify({uid:user.id,seen}));ui('Đã đồng bộ · '+user.email)}
 
@@ -1742,6 +2060,7 @@ input.kp-on{outline:2px solid var(--acc)}
   if(!window.matchMedia('(pointer:coarse)').matches)return;
   const view=document.getElementById('view');
   const isNote=i=>/nốt/i.test(i.placeholder);
+  const frets=()=>/ngan-1-3/.test(location.hash)?['1','2','3']:['5','7'];
   function build(){
     const all=[...view.querySelectorAll('input[id^=dIn],input[id^=sIn],input[id^=hIn],input#tIn')];
     if(!all.length||all[0].dataset.kp)return;
@@ -1770,9 +2089,9 @@ input.kp-on{outline:2px solid var(--acc)}
     if(num){
       const p=num.placeholder;
       const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i));
-      const keys=p==='Dây'?range(1,6):p==='Ngăn'?['5','7']:/Ví dụ/.test(p)?range(1,4):range(0,15);
+      const keys=p==='Dây'?range(1,6):p==='Ngăn'?frets():/Ví dụ/.test(p)?range(1,4):range(0,15);
       if(nums.length>1){ /* Ngăn 5 và 7: một hàng cho dây, một hàng cho ngăn */
-        nums.forEach(i=>pad((i.placeholder==='Dây'?range(1,6):['5','7']).map(k=>i.placeholder+' '+k),'',k=>{i.value=k.split(' ')[1];last=i}));
+        nums.forEach(i=>pad((i.placeholder==='Dây'?range(1,6):frets()).map(k=>i.placeholder+' '+k),'',k=>{i.value=k.split(' ')[1];last=i}));
         nums.forEach(i=>i.classList.remove('kp-on'));
       }else if(p==='Dây, phím'){ /* hai hàng riêng, không cần dấu cách */
         const v={s:'',f:''};
