@@ -38,10 +38,15 @@ CSS = """<style id="mobile-fix">
 KP = """<style id="kp-css">
 .kp{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
 .kp.num{grid-template-columns:repeat(9,1fr)}
+.kp.str{grid-template-columns:repeat(7,1fr)}
+.kp button.lb{border:0;background:none;color:var(--mut);font-size:.82rem}
+.kp button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(max-width:600px){
   .card:has(.kp) .staff.cardn>svg{max-height:110px}
   .card:has(.kp) p.small{display:none}
   .card:has(.kp) h2{display:none}
+  .card:has(.kp) .row{flex-wrap:nowrap}
+  .card:has(.kp) .row input{flex:1;min-width:0;width:auto!important}
   .card:has(.kp) p{margin:.2rem 0}
 }
 .kp button{min-height:44px;padding:0;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:1.05rem;touch-action:manipulation}
@@ -86,6 +91,14 @@ input.kp-on{outline:2px solid var(--acc)}
       if(nums.length>1){ /* Ngăn 5 và 7: một hàng cho dây, một hàng cho ngăn */
         nums.forEach(i=>pad((i.placeholder==='Dây'?range(1,6):['5','7']).map(k=>i.placeholder+' '+k),'',k=>{i.value=k.split(' ')[1];last=i}));
         nums.forEach(i=>i.classList.remove('kp-on'));
+      }else if(p==='Dây, phím'){ /* hai hàng riêng, không cần dấu cách */
+        const v={s:'',f:''};
+        const show=()=>{num.value=[v.s&&'dây '+v.s,v.f&&'phím '+v.f].filter(Boolean).join(' ')};
+        const set=(t,k,b)=>{v[t]=k;show();[...b.parentNode.children].forEach(x=>x.classList.toggle('sel',x===b))};
+        [['s','Dây',range(1,6),'str'],['f','Phím',range(0,15),'num']].forEach(([t,label,ks,cls])=>{
+          pad([label].concat(ks),cls,()=>{});
+          [...anchor.children].forEach((b,i)=>{if(!i){b.disabled=true;b.className='lb'}else b.onclick=()=>set(t,b.textContent,b)});
+        });
       }else pad(keys.concat('⌫'),'num',k=>{
         if(k==='⌫'){last=num;return del()}
         const w=words(num);
