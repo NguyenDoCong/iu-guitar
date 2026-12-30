@@ -93,7 +93,7 @@ svg text{font-family:system-ui,sans-serif}
   .kbd{display:none}
   .top .row.small{flex-wrap:nowrap;padding-bottom:6px!important}
   .top .row.small>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .top .row.small>button{flex:none;min-height:36px}
+  .top .row.small>button{flex:none;min-height:44px}
   /* đang trả lời: ẩn phần phụ để câu hỏi và ô nhập nằm trong một màn hình */
   .card:has(#dBar,#sBar,#hBar,#nBar)>p,
   .card:has(#dBar,#sBar,#hBar,#nBar) .seg,
@@ -1782,6 +1782,41 @@ input.kp-on{outline:2px solid var(--acc)}
   }
   new MutationObserver(build).observe(view,{childList:true,subtree:true});
   build();
+})();
+</script>
+<style id="acct-css">
+.top .wrap{position:relative}
+.top h1{padding-right:112px;min-height:44px}
+#acct{position:absolute;right:14px;top:8px}
+#acct .av{width:36px;height:36px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;position:relative}
+#acct .av.warn::after{content:'';position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--card)}
+#acct .menu{position:absolute;right:0;top:44px;width:250px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 24px #0005;z-index:9;font-size:.86rem;overflow-wrap:anywhere}
+#acct .menu .btn{width:100%;margin-top:8px}
+#acct .in{min-height:36px!important;padding:4px 10px}
+#acct [hidden]{display:none!important}
+</style>
+<script id="acct-js">
+(function(){
+  const box=[...document.querySelectorAll('.top .wrap>.row.small')].pop();
+  if(!box)return;
+  const msg=box.querySelector('span'),btn=box.querySelector('button');
+  const root=document.createElement('div');root.id='acct';
+  root.innerHTML='<button type="button" class="btn sm in">Đăng nhập</button><button type="button" class="av" aria-label="Tài khoản"></button><div class="menu" hidden></div>';
+  const [login,av,menu]=root.children;
+  box.parentNode.appendChild(root);menu.append(msg,btn);box.remove();
+  let email='';
+  function draw(){
+    const on=btn.textContent==='Đăng xuất',m=msg.textContent.match(/\S+@\S+/);
+    if(m)email=m[0];
+    login.hidden=on;av.hidden=!on;if(!on){menu.hidden=true;email=''}
+    av.textContent=(email[0]||'?').toUpperCase();av.title=email;
+    av.classList.toggle('warn',/^Chưa đồng bộ/.test(msg.textContent));
+  }
+  login.onclick=()=>btn.click();
+  av.onclick=()=>{menu.hidden=!menu.hidden};
+  document.addEventListener('click',e=>{if(!root.contains(e.target))menu.hidden=true});
+  new MutationObserver(draw).observe(menu,{subtree:true,childList:true,characterData:true});
+  draw();
 })();
 </script>
 </body>
