@@ -18,6 +18,21 @@ CSS = """<style id="mobile-fix">
   .card:has(#dBar,#sBar,#hBar,#nBar) .seg,
   .card:has(#dBar,#sBar,#hBar,#nBar) :is(#dHead,#sHead,#hHead,#nHead) :is(.stat,p,.row){display:none}
 }
+@media(min-width:601px) and (max-height:900px){
+  /* màn hình thấp (laptop, 1600x900): khi đang hỏi và khi chấm, thu gọn để nút "Câu tiếp" không bị khuất */
+  .top{position:static}.sub{display:none}
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]){padding:10px 14px;margin:8px 0}
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again])>p,
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]) .seg,
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]) :is(#dHead,#sHead,#hHead,#nHead) :is(.stat,p,.row){display:none}
+  .card:has([data-act$=again]) .big{font-size:1.5rem}
+  .card:has([data-act$=again]) .tb :is(th,td){padding:3px 8px}
+  .card:has([data-act$=again]) p{margin:.2rem 0}
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]) .staff{margin:6px auto}
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]) .staff.cardn>svg{max-height:120px}
+  .card:has(#dBar,#sBar,#hBar,#nBar,[data-act$=again]) .staff:not(.cardn)>svg{max-height:180px}
+  .card:has([data-act=nagain]) .scroll>svg{max-width:640px;margin:0 auto!important}
+}
 </style>
 """
 KP = """<style id="kp-css">
