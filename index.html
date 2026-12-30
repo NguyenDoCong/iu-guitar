@@ -2023,6 +2023,9 @@ function ready(){
 }
 let L=null,tm=null,wait=null;
 const stop=()=>{clearInterval(tm);clearTimeout(wait);tm=wait=null};
+/* dây mới chỉ mở ở đầu buổi, để buổi "dây 1" không tự nhiên có dây 2 */
+const newString=()=>{const d=data();return d.active<UNITS.length&&UNITS[d.active][0]!==UNITS[d.active-1][0]};
+const pending=()=>data().intro>=data().active&&ready()&&newString();
 function pickNote(){
   const d=data(),w=i=>i===L.last?0:(stat(i).run<2?4:1)+(i===d.active-1?1:0);
   const ids=[...Array(d.active).keys()];let r=Math.random()*ids.reduce((a,i)=>a+w(i),0);
@@ -2046,11 +2049,12 @@ const head=()=>`<div class="nm-top"><button class="nm-x" data-act="nmquit" aria-
 function next(){
   stop();if(!L)return;const d=data();
   if(L.done>=LEN)return finish();
-  if(d.intro>=d.active&&ready()){d.active++;d.since=[];A.save()}
+  if(d.intro>=d.active&&ready()&&(L.done===0||!newString())){d.active++;d.since=[];A.save()}
   L.locked=false;
   if(d.intro<d.active){
     const u=UNITS[d.intro];L.mode='intro';
-    V.innerHTML=`<div class="nm">${head()}<p class="mut">Nốt mới</p><h2 class="big">${u[2]}</h2>${neck(u)}<p>${where(u)}.</p>${u[1]?'<p class="small mut"><b>Ngăn</b>: ô giữa hai thanh kim loại. Số ở trên hình là số ngăn.</p>':''}<p class="small mut">Có đàn thì bấm và gảy thử một lần.</p><button class="btn pri w" data-act="nmseen">Tôi nhớ rồi</button></div>`;
+    const moved=d.intro>0&&u[0]!==UNITS[d.intro-1][0];
+    V.innerHTML=`<div class="nm">${head()}<p class="mut">${moved?`Sang dây ${u[0]} · nốt mới`:'Nốt mới'}</p><h2 class="big">${u[2]}</h2>${neck(u)}<p>${where(u)}.</p>${u[1]?'<p class="small mut"><b>Ngăn</b>: ô giữa hai thanh kim loại. Số ở trên hình là số ngăn.</p>':''}${moved?'<p class="small mut">Từ giờ vẫn có câu ôn các dây đã học.</p>':''}<p class="small mut">Có đàn thì bấm và gảy thử một lần.</p><button class="btn pri w" data-act="nmseen">Tôi nhớ rồi</button></div>`;
     return;
   }
   const i=pickNote(),u=UNITS[i],s=stat(i);L.i=i;L.last=i;L.mode='ask';
@@ -2090,13 +2094,13 @@ function finish(){
   d.sessions++;if(m!=null){d.med.push(Math.round(m*10)/10);while(d.med.length>30)d.med.shift()}A.save();
   const sec=v=>v.toFixed(1).replace('.',',');
   const T=limit();
-  V.innerHTML=`<div class="nm"><h2 style="margin-top:40px">Xong buổi ${d.sessions}</h2><p class="big">${L.ok}/${LEN}</p><p>câu đúng</p>${m!=null?`<p>Bạn trả lời mất khoảng <b>${sec(m)} giây</b> mỗi câu${prev!=null&&m<prev-.2?`, <b class="pass">nhanh hơn</b> buổi trước (${sec(prev)} giây)`:''}.</p>`:''}${T?`<p class="small mut">Giới hạn hiện tại theo tốc độ của bạn: ${sec(T)} giây.</p>`:'<p class="small mut">App đang làm quen với tốc độ của bạn nên chưa tính giờ.</p>'}<button class="btn pri w" data-act="nmstart">Tập thêm 10 câu</button><button class="btn w" data-act="nmquit">Nghỉ, mai tập tiếp</button></div>`;
+  V.innerHTML=`<div class="nm"><h2 style="margin-top:40px">Xong buổi ${d.sessions}</h2><p class="big">${L.ok}/${LEN}</p><p>câu đúng</p>${pending()?`<p>Buổi sau bạn sang <b>dây ${UNITS[d.active][0]}</b>.</p>`:''}${m!=null?`<p>Bạn trả lời mất khoảng <b>${sec(m)} giây</b> mỗi câu${prev!=null&&m<prev-.2?`, <b class="pass">nhanh hơn</b> buổi trước (${sec(prev)} giây)`:''}.</p>`:''}${T?`<p class="small mut">Giới hạn hiện tại theo tốc độ của bạn: ${sec(T)} giây.</p>`:'<p class="small mut">App đang làm quen với tốc độ của bạn nên chưa tính giờ.</p>'}<button class="btn pri w" data-act="nmstart">Tập thêm 10 câu</button><button class="btn w" data-act="nmquit">Nghỉ, mai tập tiếp</button></div>`;
   L.mode='end';
 }
 function home(){
   stop();L=null;document.body.classList.remove('lesson');
-  const d=data(),u=UNITS[Math.min(d.active,UNITS.length)-1],known=[...new Set(UNITS.slice(0,d.intro).map(x=>x[2]))];
-  V.innerHTML=`<div class="nm" style="padding-top:48px"><p class="mut">Buổi ${d.sessions+1} · khoảng 3 đến 5 phút</p><h2>${d.intro?'Luyện dây '+u[0]:'Làm quen dây 1'}</h2><p>${d.intro?'Bạn đã gặp: <b>'+known.join(', ')+'</b>.':'Bạn sẽ nhận ra 3 nốt đầu tiên: <b>Mi, Fa, Sol</b>.'}</p><p class="small mut">Cầm đàn lên nếu có. Chưa có cũng không sao.</p><button class="btn pri w" data-act="nmstart">Bắt đầu</button></div>`;
+  const d=data(),move=pending(),u=UNITS[Math.min(d.active+(move?1:0),UNITS.length)-1],known=[...new Set(UNITS.slice(0,d.intro).map(x=>x[2]))];
+  V.innerHTML=`<div class="nm" style="padding-top:48px"><p class="mut">Buổi ${d.sessions+1} · khoảng 3 đến 5 phút</p><h2>${move?'Sang dây '+u[0]:d.intro?'Luyện dây '+u[0]:'Làm quen dây 1'}</h2><p>${d.intro?'Bạn đã gặp: <b>'+known.join(', ')+'</b>.'+(u[0]>1?' Buổi này có kèm câu ôn các dây trước.':''):'Bạn sẽ nhận ra 3 nốt đầu tiên: <b>Mi, Fa, Sol</b>.'}</p><p class="small mut">Cầm đàn lên nếu có. Chưa có cũng không sao.</p><button class="btn pri w" data-act="nmstart">Bắt đầu</button></div>`;
 }
 function mount(){
   home();
