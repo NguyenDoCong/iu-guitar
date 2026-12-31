@@ -358,8 +358,8 @@ CHG.chk=el=>{S.checks[el.dataset.key]=el.checked;save();A.render()};
 let cur='nhan-not';
 /* hai hồ sơ: 'new' (người mới) và 'old' (người cũ), mỗi hồ sơ có menu riêng */
 const MENU={
-  new:[['hom-nay','Hôm nay'],['luyen-them','Luyện thêm'],['tien-do','Tiến độ']],
-  old:[['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['ngan-5-7','Ngăn 5 và 7'],['bam-can-dan','Bấm trên cần đàn'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc']]};
+  new:[['hom-nay','Hôm nay'],['luyen-them','Luyện thêm'],['tien-do','Tiến độ'],['xep-hang','Xếp hạng']],
+  old:[['nhan-not','Nhận nốt'],['theo-bai','Theo bài'],['ngan-5-7','Ngăn 5 và 7'],['bam-can-dan','Bấm trên cần đàn'],['nhin-truoc','Nhìn trước'],['tien-do','Tiến độ'],['nguyen-tac','Nguyên tắc'],['xep-hang','Xếp hạng']]};
 const prof=()=>S.profile==='old'?'old':S.profile==='new'?'new':null;
 A.prof=prof;A.menu=MENU;
 A.home=()=>prof()==='old'?'nhan-not':'hom-nay';
@@ -1974,7 +1974,7 @@ A.start();
 </script>
 <style id="nm-css">
 body.new .sub,body.new #prof{display:none}
-body.new #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+body.new #nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
 body.new #nav button{min-height:48px;border:0;border-radius:0}
 body.new .top{position:static;backdrop-filter:none}
 body.new main{padding-bottom:90px}
@@ -2176,6 +2176,7 @@ btn.onclick=async()=>{
   const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(error)ui('Không đăng nhập được: '+error.message);
 };
+App.cloud={db,user:()=>user,login:()=>{if(!user)btn.onclick()}};
 db.auth.onAuthStateChange((ev,session)=>{
   const u=session&&session.user||null,changed=(u&&u.id)!==(user&&user.id);
   user=u;
@@ -2300,6 +2301,103 @@ input.kp-on{outline:2px solid var(--acc)}
   new MutationObserver(draw).observe(menu,{subtree:true,childList:true,characterData:true});
   draw();
 })();
+</script>
+<style id="lb-css">
+.lb{max-width:520px;margin:0 auto}
+.lb table{width:100%;border-collapse:collapse;margin:12px 0}
+.lb td,.lb th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}
+.lb th{font-size:.82rem;color:var(--mut);font-weight:500}
+.lb td:nth-child(2),.lb th:nth-child(2){text-align:left;overflow-wrap:anywhere}
+.lb tr.me td{background:var(--accbg);font-weight:700}
+.lb input[type=text]{width:100%;box-sizing:border-box;margin:8px 0}
+</style>
+<script id="lb-js">
+'use strict';
+/* Bảng xếp hạng: chỉ người đã đăng nhập và tự bấm Tham gia mới hiện tên. Chỉ công khai tên hiển thị và số câu đúng. */
+(function(A){
+const C=A&&A.cloud;if(!C)return;
+const {ACT,V,esc,fmt,today}=A,db=C.db,table=()=>db.from('leaderboard');
+let tab='week',mine=null,owner=null,sent='',editing=false,seq=0;
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return fmt(d)};
+function stats(){
+  const from=monday(),to=today(),days=new Set();let week=0,total=0;
+  for(const [k,x] of Object.entries(A.S.drDay||{})){
+    const day=k.split('|')[0],ok=Math.max(0,x.ok|0);total+=ok;
+    if(day>=from&&day<=to){week+=ok;if(x.n>0)days.add(day)}
+  }
+  return{week:from,week_correct:Math.min(week,100000),week_days:days.size,total_correct:Math.min(total,10000000)};
+}
+/* chỉ gửi điểm khi dữ liệu trên máy đã đồng bộ đúng với tài khoản đang đăng nhập */
+const synced=u=>{try{return JSON.parse(localStorage.getItem('thitau.sync')).uid===u.id}catch(e){return false}};
+async function loadMine(){
+  const u=C.user();if(!u){mine=null;owner=null;return}
+  const {data,error}=await table().select('*').eq('user_id',u.id).maybeSingle();
+  if(error)throw error;
+  if(owner!==u.id)sent='';
+  owner=u.id;mine=data;
+}
+async function push(name){
+  const u=C.user();if(!u||!synced(u))return false;
+  if(!name&&(!mine||owner!==u.id))return false;
+  const rec=Object.assign({user_id:u.id,name:name||mine.name},stats()),key=JSON.stringify(rec);
+  if(key===sent)return true;
+  const {error}=await table().upsert(Object.assign({updated_at:new Date().toISOString()},rec));
+  if(error)throw error;
+  sent=key;mine=rec;owner=u.id;return true;
+}
+const box=h=>`<div class="lb"><h2>Bảng xếp hạng</h2>${h}</div>`;
+const joinForm=()=>`<div class="card"><p>${mine?'Đổi tên hiển thị':'Muốn có tên trên bảng? Người đã đăng nhập sẽ thấy tên bạn chọn, số câu đúng và số ngày tập. Email không hiện.'}</p><input type="text" id="lbName" maxlength="24" placeholder="Tên hiển thị (2–24 ký tự)" value="${esc(mine?mine.name:'')}"><button class="btn pri" data-act="lbjoin">${mine?'Lưu tên':'Tham gia'}</button><p class="small" id="lbMsg"></p></div>`;
+async function draw(){
+  const my=++seq,u=C.user();
+  if(!u){V.innerHTML=box('<p>Đăng nhập để xem và tham gia bảng xếp hạng.</p><button class="btn pri" data-act="lblogin">Đăng nhập Google</button>');return}
+  V.innerHTML=box('<p class="mut">Đang tải…</p>');
+  try{
+    await loadMine();
+    if(mine)await push();
+    const col=tab==='week'?'week_correct':'total_correct';
+    const q=(s,o)=>{let r=table().select(s,o);if(tab==='week')r=r.eq('week',monday());return r};
+    const {data:rows,error}=await q('user_id,name,week_correct,week_days,total_correct').gt(col,0).order(col,{ascending:false}).limit(50);
+    if(error)throw error;
+    let extra='';
+    if(mine&&!rows.some(r=>r.user_id===u.id)){
+      const s=stats(),v=s[col];
+      if(v>0){const {count,error:e}=await q('user_id',{count:'exact',head:true}).gt(col,v);if(e)throw e;extra=row(Object.assign({name:mine.name,user_id:u.id},s),count+1,u)}
+    }
+    if(my!==seq||location.hash!=='#xep-hang')return;
+    const chips=[['week','Tuần này'],['all','Tất cả']].map(t=>`<button class="chip ${tab===t[0]?'on':''}" data-act="lbtab" data-v="${t[0]}">${t[1]}</button>`).join(' ');
+    const list=rows.length||extra?`<table><tr><th>Hạng</th><th>Tên</th><th>Câu đúng</th>${tab==='week'?'<th>Ngày tập</th>':''}</tr>${rows.map((r,i)=>row(r,i+1,u)).join('')}${extra}</table>`:'<p class="mut">Chưa có ai trên bảng. Tập vài câu để mở hàng.</p>';
+    V.innerHTML=box(`<div>${chips}</div>${tab==='week'?'<p class="small mut">Tính từ thứ Hai, mỗi tuần bắt đầu lại.</p>':''}${list}${!mine||editing?joinForm():'<p class="small"><button class="btn sm" data-act="lbedit">Đổi tên</button> <button class="btn sm" data-act="lbleave">Rời bảng xếp hạng</button></p>'}`);
+  }catch(e){
+    console.warn(e);if(my!==seq||location.hash!=='#xep-hang')return;
+    V.innerHTML=box('<p>Chưa tải được bảng xếp hạng. Kiểm tra mạng rồi thử lại.</p><button class="btn" data-act="lbtab" data-v="'+tab+'">Thử lại</button>');
+  }
+}
+function row(r,rank,u){return `<tr class="${r.user_id===u.id?'me':''}"><td>${rank}</td><td>${esc(r.name)}</td><td>${tab==='week'?r.week_correct|0:r.total_correct|0}</td>${tab==='week'?`<td>${r.week_days|0}</td>`:''}</tr>`}
+const msg=t=>{const m=document.getElementById('lbMsg');if(m)m.textContent=t};
+ACT.lbtab=b=>{tab=b.dataset.v;draw()};
+ACT.lblogin=()=>C.login();
+ACT.lbedit=()=>{editing=true;draw()};
+ACT.lbjoin=async()=>{
+  const name=document.getElementById('lbName').value.trim();
+  if(name.length<2)return msg('Tên cần ít nhất 2 ký tự.');
+  try{sent='';if(!await push(name))return msg('Đang đồng bộ tiến độ, bạn thử lại sau vài giây.');editing=false;draw()}
+  catch(e){console.warn(e);msg('Chưa lưu được, bạn thử lại.')}
+};
+ACT.lbleave=async()=>{
+  if(!window.confirm('Xóa tên và điểm của bạn khỏi bảng xếp hạng? Tiến độ học vẫn giữ nguyên.'))return;
+  const u=C.user();if(!u)return;
+  const {error}=await table().delete().eq('user_id',u.id);
+  if(!error){mine=null;sent=''}
+  draw();
+};
+db.auth.onAuthStateChange(()=>setTimeout(async()=>{
+  editing=false;
+  if(location.hash==='#xep-hang')draw();else try{await loadMine()}catch(e){}
+},0));
+setInterval(()=>{if(mine)push().catch(e=>console.warn(e))},30000);
+A.views.push(['xep-hang','Xếp hạng',draw]);
+A.start();
+})(App);
 </script>
 </body>
 </html>
